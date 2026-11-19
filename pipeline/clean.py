@@ -22,6 +22,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from pyspark.sql import DataFrame, Window
+from pyspark.storagelevel import StorageLevel
 from pyspark.sql import functions as F
 from pyspark.sql import types as T
 
@@ -282,6 +283,9 @@ def main():
     t0 = time.time()
     spark = get_spark("clean")
     clean, quality, keep, stats, raw = build_clean(spark)
+    # E01 (đồ án 4): clean được dùng cho 3 action (toPandas bảng chất lượng, ghi hourly, ghi quality_report).
+    # Không persist thì mỗi action Spark lại chạy lại cả chuỗi window nội suy (18-19 Window trong plan).
+    clean = clean.persist(StorageLevel.MEMORY_AND_DISK)
 
     q = quality.toPandas()
     stats["rows_after_dimension_join"] = int(q["expected_hours"].sum())
@@ -324,6 +328,7 @@ def main():
         json.dumps(stats, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     print(json.dumps(stats, indent=2, ensure_ascii=False))
+    clean.unpersist()
     raw.unpersist()
     spark.stop()
 
