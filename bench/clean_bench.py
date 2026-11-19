@@ -14,6 +14,8 @@ import argparse
 import csv
 import json
 import os
+import re
+import shutil
 import statistics
 import subprocess
 import sys
@@ -47,10 +49,21 @@ def scope_names(stage_info):
     return names
 
 
-def parse_event_log(path):
+def event_files(logdir):
+    """Spark 4 ghi event log dạng thư mục eventlog_v2_*/events_<n>_*; ghép các phần theo thứ tự"""
+    files = sorted(logdir.rglob("events_*"), key=lambda p: int(p.name.split("_")[1]))
+    if not files:
+        files = [p for p in logdir.iterdir() if p.is_file() and p.name != "plan_summary.txt"]
+    if not files:
+        raise SystemExit(f"không thấy event log trong {logdir}")
+    return files
+
+
+def parse_event_log(paths):
     """Tổng hợp metric từ Spark event log (mỗi dòng 1 event JSON)"""
     jobs, tasks, stages, sql = 0, [], {}, []
-    for line in open(path, encoding="utf-8"):
+    lines = (line for path in paths for line in open(path, encoding="utf-8"))
+    for line in lines:
         e = json.loads(line)
         ev = e.get("Event", "")
         if ev == "SparkListenerJobStart":
@@ -103,7 +116,7 @@ def plan_summary(stages, sql):
         tags = [t for t in ("Window", "InMemoryTableScan", "InMemoryRelation", "Exchange", "BroadcastHashJoin",
                             "SortMergeJoin", "Generate explode") if t in p]
         lines.append(f"## SQL execution {q['id']}: {q['description'][:90]}")
-        lines.append(f"   operators: {', '.join(tags) or '-'}  |  Window xuất hiện {p.count('Window [')} lần")
+        lines.append(f"   operators: {', '.join(tags) or '-'}  |  Window xuất hiện {len(re.findall(r'[+-] Window [(]', p))} lần, InMemoryTableScan {len(re.findall(r'[+-] InMemoryTableScan [(]', p))} lần")
     lines.append("")
     lines.append("## Stage có toán tử Window (đã chạy thật)")
     for sid, s in sorted(stages.items()):
@@ -132,8 +145,8 @@ def main():
     repo = Path(a.repo).resolve()
     logdir = Path(a.logdir) / f"{a.label}_run{a.run}"
     logdir.mkdir(parents=True, exist_ok=True)
-    for old in logdir.iterdir():
-        old.unlink()
+    shutil.rmtree(logdir)
+    logdir.mkdir(parents=True)
 
     env = os.environ.copy()
     env["SPARK_THREADS"] = a.threads
@@ -150,8 +163,7 @@ def main():
         print(proc.stderr[-3000:])
         raise SystemExit(f"clean.py lỗi (mã {proc.returncode})")
 
-    log = next(p for p in logdir.iterdir() if p.is_file())
-    metrics, stages, sql = parse_event_log(log)
+    metrics, stages, sql = parse_event_log(event_files(logdir))
     stats = json.loads((repo / "data" / "results" / "clean_stats.json").read_text(encoding="utf-8"))
     row = {
         "exp_id": a.exp, "label": a.label, "commit": git_commit(repo), "run": a.run,
