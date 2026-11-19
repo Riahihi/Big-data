@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 import pytest
@@ -6,6 +7,7 @@ from pipeline.benchmark import load_average, local_file_path
 from pipeline.clean import validate_join_quality, validate_location_keys
 
 
+@pytest.mark.skipif(os.name != "nt", reason="đường dẫn C:/... chỉ có nghĩa trên Windows")
 def test_spark_file_uri_maps_to_native_windows_path():
     assert local_file_path("file:///C:/data/hourly%20file.parquet") == Path(
         "C:/data/hourly file.parquet"
