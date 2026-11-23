@@ -1,0 +1,138 @@
+{
+  "baseline": {
+    "runs": 5,
+    "commit": "2d75def",
+    "wall_s_runs": [
+      117.7,
+      128.4,
+      122.2,
+      128.8,
+      161.4
+    ],
+    "wall_s": {
+      "median": 128.4,
+      "min": 117.7,
+      "max": 161.4
+    },
+    "executor_run_s": {
+      "median": 545.6,
+      "min": 512.6,
+      "max": 730.0
+    },
+    "window_executor_run_s": {
+      "median": 417.7,
+      "min": 383.2,
+      "max": 576.6
+    },
+    "shuffle_read_mb": {
+      "median": 1355.6,
+      "min": 1355.6,
+      "max": 1355.6
+    },
+    "shuffle_write_mb": {
+      "median": 1115.4,
+      "min": 1115.4,
+      "max": 1115.4
+    },
+    "spill_mb": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "n_jobs": {
+      "median": 49.0,
+      "min": 49.0,
+      "max": 49.0
+    },
+    "n_stages": {
+      "median": 49.0,
+      "min": 49.0,
+      "max": 49.0
+    },
+    "max_task_s": {
+      "median": 9.82,
+      "min": 8.71,
+      "max": 18.48
+    },
+    "median_task_s": {
+      "median": 0.045,
+      "min": 0.028,
+      "max": 0.083
+    },
+    "rows_out": {
+      "median": 2980848.0,
+      "min": 2980848.0,
+      "max": 2980848.0
+    },
+    "wall_spread_pct": 34.0
+  },
+  "after": {
+    "runs": 5,
+    "commit": "5701d22",
+    "wall_s_runs": [
+      119.0,
+      70.2,
+      70.2,
+      81.2,
+      126.0
+    ],
+    "wall_s": {
+      "median": 81.2,
+      "min": 70.2,
+      "max": 126.0
+    },
+    "executor_run_s": {
+      "median": 337.3,
+      "min": 294.7,
+      "max": 519.5
+    },
+    "window_executor_run_s": {
+      "median": 215.9,
+      "min": 193.1,
+      "max": 349.6
+    },
+    "shuffle_read_mb": {
+      "median": 551.3,
+      "min": 551.3,
+      "max": 551.3
+    },
+    "shuffle_write_mb": {
+      "median": 551.3,
+      "min": 551.3,
+      "max": 551.3
+    },
+    "spill_mb": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "n_jobs": {
+      "median": 38.0,
+      "min": 38.0,
+      "max": 38.0
+    },
+    "n_stages": {
+      "median": 38.0,
+      "min": 38.0,
+      "max": 38.0
+    },
+    "max_task_s": {
+      "median": 10.43,
+      "min": 9.35,
+      "max": 22.41
+    },
+    "median_task_s": {
+      "median": 0.041,
+      "min": 0.029,
+      "max": 0.11
+    },
+    "rows_out": {
+      "median": 2980848.0,
+      "min": 2980848.0,
+      "max": 2980848.0
+    },
+    "wall_spread_pct": 68.7
+  },
+  "speedup_pct": 36.8,
+  "speedup_x": 1.58
+}

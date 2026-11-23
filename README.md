@@ -172,3 +172,23 @@ Hiệu năng (đo trên server dùng chung nên chỉ để so sánh tương đ�
 - 10 năm là ngắn để nói về xu hướng, và chu kỳ lặp lại trên 10 năm chỉ để tham khảo.
 - Tháng 12/2025 bị đánh dấu thiếu vì ngày 31/12/2025 thiếu giá trị mưa lúc 00:00 ngày 1/1/2026.
 - Benchmark đo trên máy dùng chung nên số liệu có thể dao động.
+
+## Đồ án 4: benchmark và tối ưu
+
+Kết quả: `reports/checkpoint4.md` (báo cáo), `reports/checkpoint4_slides.pptx` (slide theo mẫu), `reports/checkpoint4_report.docx`.
+
+- Baseline: tag `cp4-baseline` (2d75def). Bản tối ưu: tag `cp4-optimized` (5701d22).
+- Thay đổi duy nhất (E01): persist DataFrame `clean` trong `pipeline/clean.py` vì nó được 3 action dùng lại.
+- Median 5 lần: 128,4 s → 81,2 s (−36,8%), output giống baseline từng dòng.
+- Bằng chứng: `reports/benchmark.csv`, `reports/benchmark_summary.json`, `reports/experiment-log.md`,
+  `reports/explain-before.txt`, `reports/explain-after.txt`, `reports/correctness.json`.
+
+Chạy lại phép đo:
+
+```bash
+git worktree add ../Big-data-cp4-base cp4-baseline
+python bench/clean_bench.py --label baseline --repo ../Big-data-cp4-base --run 1
+python bench/clean_bench.py --label after --repo . --run 1
+python bench/summarize.py
+python bench/compare_outputs.py --before ../Big-data-cp4-base --after .
+```

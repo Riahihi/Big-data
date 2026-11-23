@@ -1,0 +1,48 @@
+{
+  "A1_row_count": {
+    "before": 2980848,
+    "after": 2980848,
+    "passed": true
+  },
+  "A2_rows_per_location_year": {
+    "groups": 340,
+    "passed": true
+  },
+  "A3_business_metrics": {
+    "before": {
+      "rows": 2980848,
+      "sum_temperature_2m": 76182245.6,
+      "sum_precipitation": 698682.7,
+      "missing_rows": 0,
+      "imputed_rows": 0,
+      "null_cells": 0,
+      "distinct_locations": 34,
+      "min_ts": "2015-12-31 17:00:00",
+      "max_ts": "2025-12-31 16:00:00"
+    },
+    "after": {
+      "rows": 2980848,
+      "sum_temperature_2m": 76182245.6,
+      "sum_precipitation": 698682.7,
+      "missing_rows": 0,
+      "imputed_rows": 0,
+      "null_cells": 0,
+      "distinct_locations": 34,
+      "min_ts": "2015-12-31 17:00:00",
+      "max_ts": "2025-12-31 16:00:00"
+    },
+    "passed": true
+  },
+  "A4_schema": {
+    "columns": 26,
+    "passed": true
+  },
+  "A5_row_level_equal": {
+    "passed": true
+  },
+  "A6_quality_report": {
+    "rows": 340,
+    "passed": true
+  },
+  "all_passed": true
+}

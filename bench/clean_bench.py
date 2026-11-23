@@ -61,13 +61,16 @@ def event_files(logdir):
 
 def parse_event_log(paths):
     """Tổng hợp metric từ Spark event log (mỗi dòng 1 event JSON)"""
-    jobs, tasks, stages, sql = 0, [], {}, []
+    jobs, tasks, stages, sql, stage_exec = 0, [], {}, [], {}
     lines = (line for path in paths for line in open(path, encoding="utf-8"))
     for line in lines:
         e = json.loads(line)
         ev = e.get("Event", "")
         if ev == "SparkListenerJobStart":
             jobs += 1
+            ex = (e.get("Properties") or {}).get("spark.sql.execution.id")
+            for sid in e.get("Stage IDs", []):
+                stage_exec[sid] = ex
         elif ev == "SparkListenerTaskEnd":
             m = e.get("Task Metrics") or {}
             info = e["Task Info"]
@@ -86,6 +89,7 @@ def parse_event_log(paths):
                 "name": s.get("Stage Name", ""), "tasks": s.get("Number of Tasks", 0),
                 "dur_ms": (s.get("Completion Time") or 0) - (s.get("Submission Time") or 0),
                 "scopes": scope_names(s),
+                "exec": stage_exec.get(s["Stage ID"]),
             }
         elif ev.endswith("SparkListenerSQLExecutionStart"):
             sql.append({"id": e.get("executionId"), "description": e.get("description", ""),
@@ -118,10 +122,17 @@ def plan_summary(stages, sql):
         lines.append(f"## SQL execution {q['id']}: {q['description'][:90]}")
         lines.append(f"   operators: {', '.join(tags) or '-'}  |  Window xuất hiện {len(re.findall(r'[+-] Window [(]', p))} lần, InMemoryTableScan {len(re.findall(r'[+-] InMemoryTableScan [(]', p))} lần")
     lines.append("")
+    lines.append("## Thời gian stage theo từng SQL execution (action)")
+    for q in sql:
+        own = [st for st in stages.values() if str(st["exec"]) == str(q["id"])]
+        win = [st for st in own if "Window" in st["scopes"]]
+        lines.append(f"   execution {q['id']} {q['description'][:40]:40s} tất cả stage {sum(st['dur_ms'] for st in own) / 1000:6.1f}s"
+                     f" | {len(win)} stage Window {sum(st['dur_ms'] for st in win) / 1000:6.1f}s")
+    lines.append("")
     lines.append("## Stage có toán tử Window (đã chạy thật)")
     for sid, s in sorted(stages.items()):
         if "Window" in s["scopes"]:
-            lines.append(f"   stage {sid}: {s['tasks']} tasks, {s['dur_ms'] / 1000:.1f}s, {s['name'][:60]}")
+            lines.append(f"   stage {sid} (execution {s['exec']}): {s['tasks']} tasks, {s['dur_ms'] / 1000:.1f}s, {s['name'][:60]}")
     lines.append("")
     # plan đầy đủ của lần ghi Parquet hourly (action chính) để đọc chi tiết
     writes = [q for q in sql if "parquet" in q["description"].lower() or "Execute InsertIntoHadoopFsRelationCommand" in q["plan"]]
