@@ -215,6 +215,64 @@ def main():
         "Thử E02 (persist dedup) hoặc E03 (ghi lại bảng pandas thay vì action Spark thứ 3), mỗi lần 1 thay đổi. "
         "Buổi 11: chọn storage format / Data Lake cho output."])
 
+    # biểu đồ 5 lần chạy dưới bảng before/after: thấy được độ dao động, không chỉ median
+    last = shape(s5, "Text 45")
+    left = shape(s5, "Text 3").left
+    right = shape(s5, "Text 49")
+    runs_data = CategoryChartData()
+    runs_data.categories = [f"Lần {i}" for i in range(1, len(B["wall_s_runs"]) + 1)]
+    runs_data.add_series("Baseline (s)", B["wall_s_runs"])
+    runs_data.add_series("After (s)", A["wall_s_runs"])
+    top = last.top + last.height + Emu(260000)
+    gf = s5.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, left - Emu(100000), top,
+                             right.left + right.width - left + Emu(100000), Emu(1380000), runs_data)
+    ch = gf.chart
+    ch.has_title = True
+    ch.chart_title.text_frame.text = "Từng lần chạy (s) – chạy xen kẽ, lần 1 và 5 trùng lúc server tải cao"
+    ch.chart_title.text_frame.paragraphs[0].runs[0].font.size = Pt(9)
+    ch.chart_title.text_frame.paragraphs[0].runs[0].font.bold = False
+    ch.has_legend = True
+    ch.legend.position = XL_LEGEND_POSITION.RIGHT
+    ch.legend.include_in_layout = False
+    ch.legend.font.size = Pt(8)
+    ch.plots[0].has_data_labels = True
+    ch.plots[0].data_labels.font.size = Pt(7)
+    ch.plots[0].data_labels.number_format = '0.0'
+    ch.plots[0].data_labels.number_format_is_linked = False
+    ch.category_axis.tick_labels.font.size = Pt(8)
+    ch.value_axis.visible = False
+    ch.value_axis.has_major_gridlines = False
+    for ser, color in zip(ch.series, ("9AA5B1", "1D9C8F")):
+        ser.format.fill.solid()
+        ser.format.fill.fore_color.rgb = RGBColor.from_string(color)
+    gf.name = "Chart runs"
+
+    # lời nói cho từng slide, tổng khoảng 4 phút (giới hạn pitch của buổi 10)
+    notes = [
+        "Đồ án 4 của nhóm tối ưu bước làm sạch dữ liệu, bước chạy lâu nhất của pipeline. Kết quả: median từ 128,4 giây "
+        "xuống 81,2 giây, nhanh hơn khoảng 37%, và output giống baseline từng dòng. Baseline và bản tối ưu đều có tag trên Git. "
+        "(khoảng 20 giây)",
+        "Baseline: chạy clean.py trên 340 file JSON gốc, gần 3 triệu bản ghi giờ, Spark 4.0.1 local 8 luồng, driver 8 GB, "
+        "32 shuffle partition. Nhóm chạy 1 lần warm-up rồi đo 5 lần, median 128,4 giây. Số đo lấy từ Spark event log, "
+        "không sửa code pipeline để đo. Mọi lần chạy đều ở trong benchmark.csv, kèm load của server. (khoảng 40 giây)",
+        "Bằng chứng: các stage có toán tử Window chiếm 77% thời gian executor. Khi nối stage với từng action trong event log, "
+        "nhóm thấy cả 3 action là toPandas bảng chất lượng, ghi hourly và ghi quality_report đều chạy lại toàn bộ chuỗi window "
+        "nội suy, mỗi lần 30 đến 36 giây. Spill bằng 0, max task không lệch nhiều nên không phải skew. Vấn đề là tính lặp, "
+        "vì DataFrame clean không được persist. (khoảng 45 giây)",
+        "Giả thuyết viết trước khi chạy: nếu persist clean một lần thì chuỗi window chỉ chạy 1 lần, shuffle và runtime phải giảm, "
+        "còn output giữ nguyên. Thay đổi chỉ có 4 dòng: persist MEMORY_AND_DISK và unpersist cuối hàm. Input, tài nguyên và "
+        "config giữ nguyên; baseline và bản tối ưu chạy xen kẽ trên cùng máy. (khoảng 35 giây)",
+        "Kết quả: median giảm 36,8%, shuffle read giảm 59%, số job từ 49 xuống 38. Đúng tín hiệu kỳ vọng: ghi hourly từ "
+        "29,7 xuống 6,7 giây, ghi quality từ 31,9 xuống 1,6 giây vì đọc lại cache. Biểu đồ cho thấy lần 1 và lần 5 bị chậm do "
+        "server dùng chung lên tải cao, nhóm vẫn giữ các lần đó và báo median. (khoảng 45 giây)",
+        "Correctness: so output 2 commit bằng pandas, không qua Spark: số dòng, 340 nhóm địa điểm-năm, tổng mưa, tổng nhiệt độ, "
+        "schema và từng dòng đều giống nhau. Quyết định KEEP. Hạn chế: máy dùng chung nên runtime dao động, và nếu dữ liệu lớn "
+        "gấp 10 lần thì cache sẽ tràn ra đĩa, cần đo lại. Bước tiếp theo là thử persist bước khử trùng, mỗi lần một thay đổi. "
+        "(khoảng 40 giây)",
+    ]
+    for slide, text in zip(prs.slides, notes):
+        slide.notes_slide.notes_text_frame.text = text
+
     prs.save(sys.argv[2])
     print("saved", sys.argv[2])
 
