@@ -192,3 +192,21 @@ python bench/clean_bench.py --label after --repo . --run 1
 python bench/summarize.py
 python bench/compare_outputs.py --before ../Big-data-cp4-base --after .
 ```
+
+## Đồ án 5: storage và serving
+
+Bronze → Silver → Gold → Serving. Báo cáo: `reports/checkpoint5.md`, slide `reports/checkpoint5_slides.pptx`,
+giải thích chi tiết `reports/checkpoint5_giai_thich.pdf`, bằng chứng trong `reports/cp5/`.
+
+- Bronze: `data/raw` + `data/manifest.jsonl`, không sửa, kiểm sha256 mỗi lần chạy.
+- Silver: `data/clean/hourly` (1 tỉnh × 1 giờ), Parquet partition theo `location_id`; dòng bị loại ở `data/clean/rejects`.
+- Gold: `data/gold/monthly_climate` (1 tỉnh × 1 tháng, 4.080 dòng).
+- Serving: Spark SQL trên Gold, API `/api/gold/top-rain?year=2024&month=9&n=5`.
+
+```bash
+python pipeline/clean.py          # Silver + rejects
+python pipeline/storage.py        # kiểm Bronze, dựng Gold, truy vấn serving, quality gate 9 kiểm tra
+python bench/storage_bench.py     # benchmark CSV / Parquet / Parquet partition
+python bench/rerun_check.py       # chạy lại cùng snapshot, so kết quả
+python bench/build_explainer_pdf.py   # tạo lại file PDF giải thích
+```
