@@ -1,0 +1,13 @@
+﻿location_id,location_name,region,year,month,n_hours,temp_sum_tenths,avg_temp_c,min_temp_c,max_temp_c,precip_tenths,total_precip_mm,rain_days,max_daily_precip_mm,hot_days,n_days,n_complete_days,is_complete_month,snapshot_id
+HUE,Huế,Bắc Trung Bộ,2020,1,744,173476,23.32,17.6,29.3,980,98.0,11,26.7,0,31,31,True,3d01598cff1f
+HUE,Huế,Bắc Trung Bộ,2020,2,696,161546,23.21,18.2,31.5,782,78.2,11,24.8,0,29,29,True,3d01598cff1f
+HUE,Huế,Bắc Trung Bộ,2020,3,744,197597,26.56,21.5,34.2,345,34.5,8,9.4,0,31,31,True,3d01598cff1f
+HUE,Huế,Bắc Trung Bộ,2020,4,720,187812,26.09,21.5,32.9,1335,133.5,10,30.7,0,30,30,True,3d01598cff1f
+HUE,Huế,Bắc Trung Bộ,2020,5,744,223336,30.02,24.5,37.3,1381,138.1,10,38.3,6,31,31,True,3d01598cff1f
+HUE,Huế,Bắc Trung Bộ,2020,6,720,218221,30.31,26.5,36.3,1504,150.4,21,40.9,4,30,30,True,3d01598cff1f
+HUE,Huế,Bắc Trung Bộ,2020,7,744,221815,29.81,25.8,35.8,1270,127.0,18,26.9,2,31,31,True,3d01598cff1f
+HUE,Huế,Bắc Trung Bộ,2020,8,744,219217,29.46,25.9,36.3,2910,291.0,22,29.7,2,31,31,True,3d01598cff1f
+HUE,Huế,Bắc Trung Bộ,2020,9,720,212976,29.58,26.1,35.9,1915,191.5,19,77.5,2,30,30,True,3d01598cff1f
+HUE,Huế,Bắc Trung Bộ,2020,10,744,195503,26.28,22.0,32.3,12829,1282.9,27,119.9,0,31,31,True,3d01598cff1f
+HUE,Huế,Bắc Trung Bộ,2020,11,720,179616,24.95,22.0,29.7,7835,783.5,26,157.5,0,30,30,True,3d01598cff1f
+HUE,Huế,Bắc Trung Bộ,2020,12,744,163697,22.0,17.7,28.1,3579,357.9,23,56.9,0,31,31,True,3d01598cff1f

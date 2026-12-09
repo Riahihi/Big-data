@@ -296,6 +296,8 @@
       }
     ]
   },
+  "rejected_rows": 0,
+  "accepted_rows": 2980848,
   "clean_rows": 2980848,
   "expected_rows": 2980848,
   "missing_rows": 0,
@@ -305,5 +307,5 @@
   "null_precipitation_after_clean": 0,
   "n_locations": 34,
   "parquet_roundtrip_ok": true,
-  "elapsed_s": 120.5
+  "elapsed_s": 92.0
 }

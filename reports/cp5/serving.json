@@ -1,0 +1,55 @@
+{
+  "question": "Top 5 tỉnh/thành có tổng lượng mưa lớn nhất tháng 9/2024",
+  "query": "SELECT location_id, location_name, region, total_precip_mm, rain_days, max_daily_precip_mm, is_complete_month\nFROM gold_monthly_climate\nWHERE year = 2024 AND month = 9\nORDER BY total_precip_mm DESC, location_id\nLIMIT 5",
+  "unit": "mm (tổng lượng mưa tháng)",
+  "source_table": "data/gold/monthly_climate",
+  "snapshot_id": "3d01598cff1f",
+  "generated_at": "2026-12-09T05:39:13",
+  "rows": [
+    {
+      "location_id": "NBH",
+      "location_name": "Ninh Bình",
+      "region": "Đồng bằng sông Hồng",
+      "total_precip_mm": 807.8,
+      "rain_days": 23,
+      "max_daily_precip_mm": 206.2,
+      "is_complete_month": true
+    },
+    {
+      "location_id": "HYN",
+      "location_name": "Hưng Yên",
+      "region": "Đồng bằng sông Hồng",
+      "total_precip_mm": 782.4,
+      "rain_days": 24,
+      "max_daily_precip_mm": 230.6,
+      "is_complete_month": true
+    },
+    {
+      "location_id": "HNI",
+      "location_name": "Hà Nội",
+      "region": "Đồng bằng sông Hồng",
+      "total_precip_mm": 657.0,
+      "rain_days": 24,
+      "max_daily_precip_mm": 208.6,
+      "is_complete_month": true
+    },
+    {
+      "location_id": "QNH",
+      "location_name": "Quảng Ninh",
+      "region": "Đông Bắc",
+      "total_precip_mm": 635.5,
+      "rain_days": 28,
+      "max_daily_precip_mm": 133.3,
+      "is_complete_month": true
+    },
+    {
+      "location_id": "TQG",
+      "location_name": "Tuyên Quang",
+      "region": "Đông Bắc",
+      "total_precip_mm": 630.8,
+      "rain_days": 23,
+      "max_daily_precip_mm": 98.5,
+      "is_complete_month": true
+    }
+  ]
+}

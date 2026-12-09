@@ -1,0 +1,31 @@
+== Physical Plan ==
+TakeOrderedAndProject (5)
++- * Project (4)
+   +- * Filter (3)
+      +- * ColumnarToRow (2)
+         +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [9]: [location_id#647, location_name#648, region#649, year#650, month#651, total_precip_mm#658, rain_days#659L, max_daily_precip_mm#660, is_complete_month#664]
+Batched: true
+Location: InMemoryFileIndex [file:/home/havan/omniVoice/Data_1/Big-data-cp5/data/gold/monthly_climate]
+PushedFilters: [IsNotNull(year), IsNotNull(month), EqualTo(year,2024), EqualTo(month,9)]
+ReadSchema: struct<location_id:string,location_name:string,region:string,year:int,month:int,total_precip_mm:double,rain_days:bigint,max_daily_precip_mm:double,is_complete_month:boolean>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [9]: [location_id#647, location_name#648, region#649, year#650, month#651, total_precip_mm#658, rain_days#659L, max_daily_precip_mm#660, is_complete_month#664]
+
+(3) Filter [codegen id : 1]
+Input [9]: [location_id#647, location_name#648, region#649, year#650, month#651, total_precip_mm#658, rain_days#659L, max_daily_precip_mm#660, is_complete_month#664]
+Condition : (((isnotnull(year#650) AND isnotnull(month#651)) AND (year#650 = 2024)) AND (month#651 = 9))
+
+(4) Project [codegen id : 1]
+Output [7]: [location_id#647, location_name#648, region#649, total_precip_mm#658, rain_days#659L, max_daily_precip_mm#660, is_complete_month#664]
+Input [9]: [location_id#647, location_name#648, region#649, year#650, month#651, total_precip_mm#658, rain_days#659L, max_daily_precip_mm#660, is_complete_month#664]
+
+(5) TakeOrderedAndProject
+Input [7]: [location_id#647, location_name#648, region#649, total_precip_mm#658, rain_days#659L, max_daily_precip_mm#660, is_complete_month#664]
+Arguments: 5, [total_precip_mm#658 DESC NULLS LAST, location_id#647 ASC NULLS FIRST], [location_id#647, location_name#648, region#649, total_precip_mm#658, rain_days#659L, max_daily_precip_mm#660, is_complete_month#664]
+
+

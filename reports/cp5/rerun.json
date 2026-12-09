@@ -1,0 +1,33 @@
+{
+  "runs": "lần 1 = output có sẵn, lần 2 = chạy lại clean.py + storage.py trên cùng snapshot",
+  "snapshot_id": "3d01598cff1f",
+  "rerun_seconds": 129.5,
+  "silver_rows": [
+    2980848,
+    2980848
+  ],
+  "silver_distinct_keys": [
+    2980848,
+    2980848
+  ],
+  "silver_files": [
+    34,
+    34
+  ],
+  "rejects_rows": [
+    0,
+    0
+  ],
+  "gold_rows": [
+    4080,
+    4080
+  ],
+  "checks": {
+    "not_doubled": true,
+    "silver_same_per_location": true,
+    "rejects_same": true,
+    "gold_same_values": true,
+    "bronze_unchanged": true
+  },
+  "passed": true
+}

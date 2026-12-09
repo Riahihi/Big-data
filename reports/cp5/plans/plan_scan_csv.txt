@@ -1,0 +1,47 @@
+== Physical Plan ==
+AdaptiveSparkPlan (7)
++- Sort (6)
+   +- Exchange (5)
+      +- HashAggregate (4)
+         +- Exchange (3)
+            +- HashAggregate (2)
+               +- Scan csv  (1)
+
+
+(1) Scan csv 
+Output [4]: [region#708, year#718, temperature_2m#721, precipitation#725]
+Batched: false
+Location: InMemoryFileIndex [file:/home/havan/omniVoice/Data_1/Big-data-cp5/data/bench_cp5/csv]
+ReadSchema: struct<region:string,year:int,temperature_2m:double,precipitation:double>
+
+(2) HashAggregate
+Input [4]: [region#708, year#718, temperature_2m#721, precipitation#725]
+Keys [2]: [region#708, year#718]
+Functions [3]: [partial_avg(temperature_2m#721), partial_sum(precipitation#725), partial_count(1)]
+Aggregate Attributes [4]: [sum#769, count#770L, sum#771, count#772L]
+Results [6]: [region#708, year#718, sum#773, count#774L, sum#775, count#776L]
+
+(3) Exchange
+Input [6]: [region#708, year#718, sum#773, count#774L, sum#775, count#776L]
+Arguments: hashpartitioning(region#708, year#718, 32), ENSURE_REQUIREMENTS, [plan_id=722]
+
+(4) HashAggregate
+Input [6]: [region#708, year#718, sum#773, count#774L, sum#775, count#776L]
+Keys [2]: [region#708, year#718]
+Functions [3]: [avg(temperature_2m#721), sum(precipitation#725), count(1)]
+Aggregate Attributes [3]: [avg(temperature_2m#721)#766, sum(precipitation#725)#767, count(1)#765L]
+Results [5]: [region#708, year#718, round(avg(temperature_2m#721)#766, 4) AS avg_temp#734, round(sum(precipitation#725)#767, 1) AS precip_mm#735, count(1)#765L AS rows#736L]
+
+(5) Exchange
+Input [5]: [region#708, year#718, avg_temp#734, precip_mm#735, rows#736L]
+Arguments: rangepartitioning(region#708 ASC NULLS FIRST, year#718 ASC NULLS FIRST, 32), ENSURE_REQUIREMENTS, [plan_id=725]
+
+(6) Sort
+Input [5]: [region#708, year#718, avg_temp#734, precip_mm#735, rows#736L]
+Arguments: [region#708 ASC NULLS FIRST, year#718 ASC NULLS FIRST], true, 0
+
+(7) AdaptiveSparkPlan
+Output [5]: [region#708, year#718, avg_temp#734, precip_mm#735, rows#736L]
+Arguments: isFinalPlan=false
+
+

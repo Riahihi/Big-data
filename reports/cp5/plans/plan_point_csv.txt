@@ -1,0 +1,58 @@
+== Physical Plan ==
+AdaptiveSparkPlan (9)
++- Sort (8)
+   +- Exchange (7)
+      +- HashAggregate (6)
+         +- Exchange (5)
+            +- HashAggregate (4)
+               +- Project (3)
+                  +- Filter (2)
+                     +- Scan csv  (1)
+
+
+(1) Scan csv 
+Output [5]: [year#126, month#127, temperature_2m#129, precipitation#133, location_id#141]
+Batched: false
+Location: InMemoryFileIndex [file:/home/havan/omniVoice/Data_1/Big-data-cp5/data/bench_cp5/csv]
+PushedFilters: [IsNotNull(location_id), IsNotNull(year), EqualTo(location_id,HUE), EqualTo(year,2020)]
+ReadSchema: struct<year:int,month:int,temperature_2m:double,precipitation:double,location_id:string>
+
+(2) Filter
+Input [5]: [year#126, month#127, temperature_2m#129, precipitation#133, location_id#141]
+Condition : (((isnotnull(location_id#141) AND isnotnull(year#126)) AND (location_id#141 = HUE)) AND (year#126 = 2020))
+
+(3) Project
+Output [3]: [month#127, temperature_2m#129, precipitation#133]
+Input [5]: [year#126, month#127, temperature_2m#129, precipitation#133, location_id#141]
+
+(4) HashAggregate
+Input [3]: [month#127, temperature_2m#129, precipitation#133]
+Keys [1]: [month#127]
+Functions [2]: [partial_sum(precipitation#133), partial_avg(temperature_2m#129)]
+Aggregate Attributes [3]: [sum#175, sum#176, count#177L]
+Results [4]: [month#127, sum#178, sum#179, count#180L]
+
+(5) Exchange
+Input [4]: [month#127, sum#178, sum#179, count#180L]
+Arguments: hashpartitioning(month#127, 32), ENSURE_REQUIREMENTS, [plan_id=261]
+
+(6) HashAggregate
+Input [4]: [month#127, sum#178, sum#179, count#180L]
+Keys [1]: [month#127]
+Functions [2]: [sum(precipitation#133), avg(temperature_2m#129)]
+Aggregate Attributes [2]: [sum(precipitation#133)#173, avg(temperature_2m#129)#174]
+Results [3]: [month#127, round(sum(precipitation#133)#173, 1) AS precip_mm#143, round(avg(temperature_2m#129)#174, 4) AS avg_temp#144]
+
+(7) Exchange
+Input [3]: [month#127, precip_mm#143, avg_temp#144]
+Arguments: rangepartitioning(month#127 ASC NULLS FIRST, 32), ENSURE_REQUIREMENTS, [plan_id=264]
+
+(8) Sort
+Input [3]: [month#127, precip_mm#143, avg_temp#144]
+Arguments: [month#127 ASC NULLS FIRST], true, 0
+
+(9) AdaptiveSparkPlan
+Output [3]: [month#127, precip_mm#143, avg_temp#144]
+Arguments: isFinalPlan=false
+
+

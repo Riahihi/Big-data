@@ -133,9 +133,28 @@ def daily(location_id: str, start: str = "2016-01-01", end: str = "2025-12-31"):
     return records(d)
 
 
+@app.get("/api/gold/top-rain")
+def gold_top_rain(year: int = 2024, month: int = 9, n: int = 5):
+    """Serving (đồ án 5): top n tỉnh mưa nhiều nhất của 1 tháng, đọc thẳng bảng Gold monthly_climate"""
+    if not (1 <= month <= 12) or not (1 <= n <= 34):
+        raise HTTPException(400, "month 1-12, n 1-34")
+    path = C.GOLD_DIR / "monthly_climate"
+    if not path.exists():
+        raise HTTPException(404, "chưa có bảng Gold, hãy chạy python pipeline/storage.py")
+    g = pd.read_parquet(path, filters=[("year", "=", year), ("month", "=", month)])
+    if g.empty:
+        raise HTTPException(404, f"không có dữ liệu tháng {month}/{year}")
+    g = g.sort_values(["total_precip_mm", "location_id"], ascending=[False, True]).head(n)
+    cols = ["location_id", "location_name", "region", "total_precip_mm", "rain_days", "max_daily_precip_mm",
+            "is_complete_month"]
+    return {"year": year, "month": month, "unit": "mm", "snapshot_id": g["snapshot_id"].iloc[0],
+            "rows": records(g[cols])}
+
+
 # spark trực tiếp
 _spark, _lock = None, threading.Lock()
 VIEWS = {"hourly": C.CLEAN_DIR / "hourly", "daily": C.CLEAN_DIR / "daily",
+         "gold_monthly_climate": C.GOLD_DIR / "monthly_climate",
          "q1_monthly_temp": C.RESULTS_DIR / "q1_monthly_temp_full",
          "q2_monthly_precip": C.RESULTS_DIR / "q2_monthly_precip_full",
          "climate_indices": C.RESULTS_DIR / "a1_climate_indices",

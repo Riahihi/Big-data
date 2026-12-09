@@ -8,8 +8,10 @@ RAW_DAILY_DIR = DATA / "raw_daily"  # daily API dùng để đối chiếu độ
 MANIFEST = DATA / "manifest.jsonl"  # mỗi dòng = một lần tải thành công
 CLEAN_DIR = DATA / "clean"  # Parquet đã làm sạch, partition theo location_id/year
 RESULTS_DIR = DATA / "results"  # các bảng kết quả (Parquet + CSV)
+GOLD_DIR = DATA / "gold"  # bảng Gold phục vụ truy vấn (đồ án 5)
 REPORTS = ROOT / "reports"
 FIGURES = REPORTS / "figures"
+CP5_REPORTS = REPORTS / "cp5"  # bằng chứng đồ án 5
 WEB_DATA = ROOT / "web" / "static" / "data"
 
 API_URL = "https://archive-api.open-meteo.com/v1/archive"

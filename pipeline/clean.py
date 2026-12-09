@@ -111,6 +111,13 @@ def deduplicate(df: DataFrame):
     return ranked.filter("_rn = 1").drop("_rn"), n_dup
 
 
+def duplicate_rejects(df: DataFrame) -> DataFrame:
+    """Các dòng bị R2 loại (trùng khóa), kèm lý do, để đối soát input = accepted + rejected"""
+    w = Window.partitionBy("location_id", "ts").orderBy(F.col("source_file").desc())
+    return (df.withColumn("_rn", F.row_number().over(w)).filter("_rn > 1").drop("_rn")
+              .withColumn("reject_reason", F.lit("duplicate_key")))
+
+
 def hourly_grid(loc_years: DataFrame) -> DataFrame:
     """R3: tạo đủ các giờ của từng năm để biết giờ nào thiếu"""
     return loc_years.select(
@@ -300,12 +307,17 @@ def main():
             clean.select(*keep).explain("formatted")
 
     out = C.CLEAN_DIR / "hourly"
-    # ghi parquet, chia partition theo địa điểm và năm
-    (clean.select(*keep).repartition("location_id", "year")
-          .write.mode("overwrite").partitionBy("location_id", "year").parquet(str(out)))
+    # ghi parquet, partition theo địa điểm (đồ án 5: 340 thư mục tỉnh/năm quá nhỏ, ~137 KB/file, nên bỏ cấp năm)
+    (clean.select(*keep).repartition("location_id")
+          .write.mode("overwrite").partitionBy("location_id").parquet(str(out)))
 
     C.RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     quality.write.mode("overwrite").parquet(str(C.RESULTS_DIR / "quality_report"))
+    # đồ án 5: lưu dòng bị loại (trùng khóa) thay vì bỏ đi; dòng ngoài lưới giờ thì dừng pipeline ở trên
+    rejects = duplicate_rejects(raw)
+    rejects.write.mode("overwrite").parquet(str(C.CLEAN_DIR / "rejects"))
+    stats["rejected_rows"] = spark.read.parquet(str(C.CLEAN_DIR / "rejects")).count()
+    stats["accepted_rows"] = int((q["expected_hours"] - q["missing_rows"]).sum())
     q.to_csv(C.RESULTS_DIR / "quality_report.csv", index=False, encoding="utf-8-sig")
 
     # đọc lại để kiểm tra số dòng

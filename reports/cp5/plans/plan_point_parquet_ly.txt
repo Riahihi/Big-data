@@ -1,0 +1,53 @@
+== Physical Plan ==
+AdaptiveSparkPlan (8)
++- Sort (7)
+   +- Exchange (6)
+      +- HashAggregate (5)
+         +- Exchange (4)
+            +- HashAggregate (3)
+               +- Project (2)
+                  +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [5]: [month#418, temperature_2m#420, precipitation#424, location_id#432, year#433]
+Batched: true
+Location: InMemoryFileIndex [file:/home/havan/omniVoice/Data_1/Big-data-cp5/data/bench_cp5/parquet_ly]
+PartitionFilters: [isnotnull(location_id#432), isnotnull(year#433), (location_id#432 = HUE), (year#433 = 2020)]
+ReadSchema: struct<month:int,temperature_2m:double,precipitation:double>
+
+(2) Project
+Output [3]: [month#418, temperature_2m#420, precipitation#424]
+Input [5]: [month#418, temperature_2m#420, precipitation#424, location_id#432, year#433]
+
+(3) HashAggregate
+Input [3]: [month#418, temperature_2m#420, precipitation#424]
+Keys [1]: [month#418]
+Functions [2]: [partial_sum(precipitation#424), partial_avg(temperature_2m#420)]
+Aggregate Attributes [3]: [sum#467, sum#468, count#469L]
+Results [4]: [month#418, sum#470, sum#471, count#472L]
+
+(4) Exchange
+Input [4]: [month#418, sum#470, sum#471, count#472L]
+Arguments: hashpartitioning(month#418, 32), ENSURE_REQUIREMENTS, [plan_id=499]
+
+(5) HashAggregate
+Input [4]: [month#418, sum#470, sum#471, count#472L]
+Keys [1]: [month#418]
+Functions [2]: [sum(precipitation#424), avg(temperature_2m#420)]
+Aggregate Attributes [2]: [sum(precipitation#424)#465, avg(temperature_2m#420)#466]
+Results [3]: [month#418, round(sum(precipitation#424)#465, 1) AS precip_mm#435, round(avg(temperature_2m#420)#466, 4) AS avg_temp#436]
+
+(6) Exchange
+Input [3]: [month#418, precip_mm#435, avg_temp#436]
+Arguments: rangepartitioning(month#418 ASC NULLS FIRST, 32), ENSURE_REQUIREMENTS, [plan_id=502]
+
+(7) Sort
+Input [3]: [month#418, precip_mm#435, avg_temp#436]
+Arguments: [month#418 ASC NULLS FIRST], true, 0
+
+(8) AdaptiveSparkPlan
+Output [3]: [month#418, precip_mm#435, avg_temp#436]
+Arguments: isFinalPlan=false
+
+

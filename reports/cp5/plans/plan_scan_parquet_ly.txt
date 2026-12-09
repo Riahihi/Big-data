@@ -1,0 +1,52 @@
+== Physical Plan ==
+AdaptiveSparkPlan (8)
++- Sort (7)
+   +- Exchange (6)
+      +- HashAggregate (5)
+         +- Exchange (4)
+            +- HashAggregate (3)
+               +- Project (2)
+                  +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [5]: [region#1016, temperature_2m#1028, precipitation#1032, location_id#1040, year#1041]
+Batched: true
+Location: InMemoryFileIndex [file:/home/havan/omniVoice/Data_1/Big-data-cp5/data/bench_cp5/parquet_ly]
+ReadSchema: struct<region:string,temperature_2m:double,precipitation:double>
+
+(2) Project
+Output [4]: [region#1016, year#1041, temperature_2m#1028, precipitation#1032]
+Input [5]: [region#1016, temperature_2m#1028, precipitation#1032, location_id#1040, year#1041]
+
+(3) HashAggregate
+Input [4]: [region#1016, year#1041, temperature_2m#1028, precipitation#1032]
+Keys [2]: [region#1016, year#1041]
+Functions [3]: [partial_avg(temperature_2m#1028), partial_sum(precipitation#1032), partial_count(1)]
+Aggregate Attributes [4]: [sum#1077, count#1078L, sum#1079, count#1080L]
+Results [6]: [region#1016, year#1041, sum#1081, count#1082L, sum#1083, count#1084L]
+
+(4) Exchange
+Input [6]: [region#1016, year#1041, sum#1081, count#1082L, sum#1083, count#1084L]
+Arguments: hashpartitioning(region#1016, year#1041, 32), ENSURE_REQUIREMENTS, [plan_id=940]
+
+(5) HashAggregate
+Input [6]: [region#1016, year#1041, sum#1081, count#1082L, sum#1083, count#1084L]
+Keys [2]: [region#1016, year#1041]
+Functions [3]: [avg(temperature_2m#1028), sum(precipitation#1032), count(1)]
+Aggregate Attributes [3]: [avg(temperature_2m#1028)#1075, sum(precipitation#1032)#1076, count(1)#1074L]
+Results [5]: [region#1016, year#1041, round(avg(temperature_2m#1028)#1075, 4) AS avg_temp#1043, round(sum(precipitation#1032)#1076, 1) AS precip_mm#1044, count(1)#1074L AS rows#1045L]
+
+(6) Exchange
+Input [5]: [region#1016, year#1041, avg_temp#1043, precip_mm#1044, rows#1045L]
+Arguments: rangepartitioning(region#1016 ASC NULLS FIRST, year#1041 ASC NULLS FIRST, 32), ENSURE_REQUIREMENTS, [plan_id=943]
+
+(7) Sort
+Input [5]: [region#1016, year#1041, avg_temp#1043, precip_mm#1044, rows#1045L]
+Arguments: [region#1016 ASC NULLS FIRST, year#1041 ASC NULLS FIRST], true, 0
+
+(8) AdaptiveSparkPlan
+Output [5]: [region#1016, year#1041, avg_temp#1043, precip_mm#1044, rows#1045L]
+Arguments: isFinalPlan=false
+
+

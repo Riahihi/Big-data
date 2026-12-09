@@ -4,7 +4,7 @@
     python run_pipeline.py --skip-ingest          # không tải lại dữ liệu
     python run_pipeline.py --only clean analysis  # chạy vài bước
 
-Các bước: ingest, daily, clean, analysis, advanced, verify, benchmark, figures, report
+Các bước: ingest, daily, clean, analysis, advanced, verify, benchmark, figures, report, storage, storage_bench
 Thời gian từng bước lưu ở data/results/pipeline_run.json
 """
 import argparse
@@ -28,6 +28,8 @@ STEPS = [
     ("benchmark", "Đo hiệu năng (Mức B)", ["pipeline/benchmark.py"]),
     ("figures", "Vẽ biểu đồ", ["pipeline/figures.py"]),
     ("report", "Tạo báo cáo Checkpoint 3", ["pipeline/checkpoint_report.py"]),
+    ("storage", "Bronze/Silver/Gold/Serving + quality gate (đồ án 5)", ["pipeline/storage.py"]),
+    ("storage_bench", "Benchmark CSV/Parquet trên Silver (đồ án 5)", ["bench/storage_bench.py"]),
 ]
 
 
