@@ -4,7 +4,7 @@
   "unit": "mm (tổng lượng mưa tháng)",
   "source_table": "data/gold/monthly_climate",
   "snapshot_id": "3d01598cff1f",
-  "generated_at": "2026-12-09T05:39:13",
+  "generated_at": "2026-12-17T07:05:05",
   "rows": [
     {
       "location_id": "NBH",

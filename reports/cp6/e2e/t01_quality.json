@@ -1,0 +1,66 @@
+{
+ "B1_bronze_sha256": {
+  "files": 3,
+  "passed": true
+ },
+ "S1_input_reconciliation": {
+  "input": 26346,
+  "manifest_rows": 26346,
+  "accepted": 26345,
+  "rejected": 1,
+  "formula": "input = accepted + rejected",
+  "passed": true
+ },
+ "S2_silver_rows": {
+  "silver_rows": 26352,
+  "accepted": 26345,
+  "filled_missing_hours": 7,
+  "passed": true
+ },
+ "S3_key_unique": {
+  "key": "(location_id, ts)",
+  "rows": 26352,
+  "distinct": 26352,
+  "null_keys": 0,
+  "passed": true
+ },
+ "G1_gold_grain_unique": {
+  "key": "(location_id, year, month)",
+  "rows": 36,
+  "distinct": 36,
+  "expected": 36,
+  "passed": true
+ },
+ "G2_gold_kpi_vs_silver": {
+  "hours": [
+   26347,
+   26347
+  ],
+  "temp_sum_tenths": [
+   6898250,
+   6898250
+  ],
+  "precip_tenths": [
+   86427,
+   86427
+  ],
+  "passed": true
+ },
+ "G3_gold_vs_checkpoint3_tables": {
+  "keys_matched": 36,
+  "max_abs_diff_avg_temp_c": 0.005,
+  "max_abs_diff_total_precip_mm": 0.0,
+  "passed": true
+ },
+ "SV1_serving_equals_silver": {
+  "rows": 3,
+  "passed": true
+ },
+ "R1_gold_rerun_same": {
+  "rows_run1": 36,
+  "rows_run2": 36,
+  "passed": true
+ },
+ "all_passed": true,
+ "snapshot_id": "51348fca0136"
+}

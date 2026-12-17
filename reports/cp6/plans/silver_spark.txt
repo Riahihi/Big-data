@@ -1,0 +1,53 @@
+== Physical Plan ==
+AdaptiveSparkPlan (8)
++- TakeOrderedAndProject (7)
+   +- HashAggregate (6)
+      +- Exchange (5)
+         +- HashAggregate (4)
+            +- Project (3)
+               +- Filter (2)
+                  +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [precip_date#11, precipitation#19, location_id#27]
+Batched: true
+Location: InMemoryFileIndex [file:<data>/clean/hourly]
+PushedFilters: [IsNotNull(precip_date)]
+ReadSchema: struct<precip_date:date,precipitation:double>
+
+(2) Filter
+Input [3]: [precip_date#11, precipitation#19, location_id#27]
+Condition : ((isnotnull(precip_date#11) AND (year(precip_date#11) = 2020)) AND (month(precip_date#11) = 10))
+
+(3) Project
+Output [2]: [location_id#27, cast(round((precipitation#19 * 10.0), 0) as bigint) AS precip_t#48L]
+Input [3]: [precip_date#11, precipitation#19, location_id#27]
+
+(4) HashAggregate
+Input [2]: [location_id#27, precip_t#48L]
+Keys [1]: [location_id#27]
+Functions [1]: [partial_sum(precip_t#48L)]
+Aggregate Attributes [1]: [sum#82L]
+Results [2]: [location_id#27, sum#83L]
+
+(5) Exchange
+Input [2]: [location_id#27, sum#83L]
+Arguments: hashpartitioning(location_id#27, 32), ENSURE_REQUIREMENTS, [plan_id=21]
+
+(6) HashAggregate
+Input [2]: [location_id#27, sum#83L]
+Keys [1]: [location_id#27]
+Functions [1]: [sum(precip_t#48L)]
+Aggregate Attributes [1]: [sum(precip_t#48L)#81L]
+Results [2]: [location_id#27, (cast(sum(precip_t#48L)#81L as double) / 10.0) AS total_precip_mm#50]
+
+(7) TakeOrderedAndProject
+Input [2]: [location_id#27, total_precip_mm#50]
+Arguments: 5, [total_precip_mm#50 DESC NULLS LAST, location_id#27 ASC NULLS FIRST], [location_id#27, total_precip_mm#50]
+
+(8) AdaptiveSparkPlan
+Output [2]: [location_id#27, total_precip_mm#50]
+Arguments: isFinalPlan=false
+
+

@@ -18,7 +18,6 @@ import glob
 import json
 import sys
 import time
-from contextlib import redirect_stdout
 from pathlib import Path
 
 if __package__ in (None, ""):
@@ -32,7 +31,7 @@ from pyspark.sql import types as T
 from pipeline import config as C
 from pipeline.bronze import BronzeError, require_bronze
 from pipeline.publish import publish, staging
-from pipeline.spark_utils import get_spark
+from pipeline.spark_utils import get_spark, save_plan
 
 # ngưỡng hợp lệ, để rộng hơn kỷ lục thực tế, chỉ nhằm bắt giá trị lỗi
 VALID_RANGES = {
@@ -318,9 +317,7 @@ def main():
     C.REPORTS.joinpath("evidence").mkdir(parents=True, exist_ok=True)
     stats["input_schema"] = raw.schema.jsonValue()
     stats["output_schema"] = clean.select(*keep).schema.jsonValue()
-    with C.REPORTS.joinpath("evidence", "clean_plan.txt").open("w", encoding="utf-8") as plan:
-        with redirect_stdout(plan):
-            clean.select(*keep).explain("formatted")
+    save_plan(clean.select(*keep), C.REPORTS / "evidence" / "clean_plan.txt")
 
     out, rejects_out = C.CLEAN_DIR / "hourly", C.CLEAN_DIR / "rejects"
     out_tmp, rejects_tmp = staging(out), staging(rejects_out)

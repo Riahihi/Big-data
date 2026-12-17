@@ -19,7 +19,6 @@ import shutil
 import statistics
 import sys
 import time
-from contextlib import redirect_stdout
 from pathlib import Path
 
 if __package__ in (None, ""):
@@ -28,7 +27,7 @@ if __package__ in (None, ""):
 from pyspark.sql import functions as F
 
 from pipeline import config as C
-from pipeline.spark_utils import get_spark
+from pipeline.spark_utils import get_spark, hide_paths, save_plan
 
 ROUNDS = 5
 BENCH = C.DATA / "bench_cp5"
@@ -99,8 +98,7 @@ def main():
                 ref = rows
             assert rows == ref, f"kết quả {qn} của {kind} khác phương án đầu"
             plan_file = OUT / "plans" / f"plan_{qn}_{kind}.txt"
-            with plan_file.open("w", encoding="utf-8") as f, redirect_stdout(f):
-                q(read(kind)).explain("formatted")
+            save_plan(q(read(kind)), plan_file)
             plans[f"{qn}/{kind}"] = plan_lines(plan_file.read_text(encoding="utf-8"))
         expected[qn] = ref
     for kind in kinds:
@@ -149,7 +147,8 @@ def main():
         "cache": "clearCache trước mỗi lần đo; OS page cache không xóa", "load_avg_start": round(load_start, 1),
         "load_avg_end": round(os.getloadavg()[0], 1), "machine_logical_cores": os.cpu_count(),
     }
-    (OUT / "benchmark_summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    (OUT / "benchmark_summary.json").write_text(hide_paths(json.dumps(summary, indent=2, ensure_ascii=False)),
+                                                encoding="utf-8")
     print(json.dumps({k: v for k, v in summary.items() if k != "plans"}, indent=1, ensure_ascii=False))
     spark.stop()
 

@@ -11,11 +11,11 @@
    operators: InMemoryTableScan, InMemoryRelation, Exchange  |  Window xuất hiện 0 lần, InMemoryTableScan 1 lần
 ## SQL execution 1: count at NativeMethodAccessorImpl.java:0
    operators: Window, InMemoryTableScan, InMemoryRelation, Exchange  |  Window xuất hiện 1 lần, InMemoryTableScan 1 lần
-## SQL execution 2: collect at /home/havan/omniVoice/Data_1/Big-data-cp4/pipeline/clean.py:217
+## SQL execution 2: collect at <repo>/pipeline/clean.py:217
    operators: Window, InMemoryTableScan, InMemoryRelation, Exchange  |  Window xuất hiện 1 lần, InMemoryTableScan 1 lần
 ## SQL execution 3: count at NativeMethodAccessorImpl.java:0
    operators: Window, InMemoryTableScan, InMemoryRelation, Exchange  |  Window xuất hiện 1 lần, InMemoryTableScan 1 lần
-## SQL execution 4: toPandas at /home/havan/omniVoice/Data_1/Big-data-cp4/pipeline/clean.py:290
+## SQL execution 4: toPandas at <repo>/pipeline/clean.py:290
    operators: Window, InMemoryTableScan, InMemoryRelation, Exchange, BroadcastHashJoin, SortMergeJoin  |  Window xuất hiện 19 lần, InMemoryTableScan 4 lần
 ## SQL execution 5: parquet at NativeMethodAccessorImpl.java:0
    operators: Window, InMemoryTableScan, InMemoryRelation, Exchange, BroadcastHashJoin, SortMergeJoin  |  Window xuất hiện 38 lần, InMemoryTableScan 7 lần
@@ -29,9 +29,9 @@
 ## Thời gian stage theo từng SQL execution (action)
    execution 0 count at NativeMethodAccessorImpl.java:0 tất cả stage    5.3s | 0 stage Window    0.0s
    execution 1 count at NativeMethodAccessorImpl.java:0 tất cả stage    2.3s | 1 stage Window    1.7s
-   execution 2 collect at /home/havan/omniVoice/Data_1/ tất cả stage    2.2s | 1 stage Window    1.2s
+   execution 2 collect at <repo>/             tất cả stage    2.2s | 1 stage Window    1.2s
    execution 3 count at NativeMethodAccessorImpl.java:0 tất cả stage    1.9s | 1 stage Window    1.2s
-   execution 4 toPandas at /home/havan/omniVoice/Data_1 tất cả stage   36.8s | 6 stage Window   31.3s
+   execution 4 toPandas at <repo>             tất cả stage   36.8s | 6 stage Window   31.3s
    execution 5 parquet at NativeMethodAccessorImpl.java tất cả stage    6.7s | 1 stage Window    1.0s
    execution 6 parquet at NativeMethodAccessorImpl.java tất cả stage    1.6s | 2 stage Window    1.5s
    execution 7 count at NativeMethodAccessorImpl.java:0 tất cả stage    0.3s | 0 stage Window    0.0s
@@ -39,14 +39,14 @@
 
 ## Stage có toán tử Window (đã chạy thật)
    stage 7 (execution 1): 9 tasks, 1.7s, $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
-   stage 13 (execution 2): 10 tasks, 1.2s, collect at /home/havan/omniVoice/Data_1/Big-data-cp4/pipelin
+   stage 13 (execution 2): 10 tasks, 1.2s, collect at <repo>/pipelin
    stage 19 (execution 3): 10 tasks, 1.2s, $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
-   stage 28 (execution 4): 10 tasks, 2.2s, toPandas at /home/havan/omniVoice/Data_1/Big-data-cp4/pipeli
-   stage 30 (execution 4): 9 tasks, 2.2s, toPandas at /home/havan/omniVoice/Data_1/Big-data-cp4/pipeli
-   stage 41 (execution 4): 9 tasks, 3.2s, toPandas at /home/havan/omniVoice/Data_1/Big-data-cp4/pipeli
-   stage 47 (execution 4): 32 tasks, 21.8s, toPandas at /home/havan/omniVoice/Data_1/Big-data-cp4/pipeli
-   stage 53 (execution 4): 32 tasks, 1.2s, toPandas at /home/havan/omniVoice/Data_1/Big-data-cp4/pipeli
-   stage 59 (execution 4): 32 tasks, 0.7s, toPandas at /home/havan/omniVoice/Data_1/Big-data-cp4/pipeli
+   stage 28 (execution 4): 10 tasks, 2.2s, toPandas at <repo>/pipeli
+   stage 30 (execution 4): 9 tasks, 2.2s, toPandas at <repo>/pipeli
+   stage 41 (execution 4): 9 tasks, 3.2s, toPandas at <repo>/pipeli
+   stage 47 (execution 4): 32 tasks, 21.8s, toPandas at <repo>/pipeli
+   stage 53 (execution 4): 32 tasks, 1.2s, toPandas at <repo>/pipeli
+   stage 59 (execution 4): 32 tasks, 0.7s, toPandas at <repo>/pipeli
    stage 72 (execution 5): 32 tasks, 1.0s, $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
    stage 85 (execution 6): 32 tasks, 0.8s, $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
    stage 91 (execution 6): 32 tasks, 0.8s, $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
@@ -313,7 +313,7 @@ Arguments: [location_id#8, file_year#9, source_file#7, grid_latitude#10, grid_lo
 (5) Scan json 
 Output [5]: [latitude#0, longitude#1, elevation#2, utc_offset_seconds#3, hourly#5]
 Batched: false
-Location: InMemoryFileIndex [file:/home/havan/omniVoice/Data_1/Big-data-cp4/data/raw/AGG/AGG_2016.json.gz, ... 339 entries]
+Location: InMemoryFileIndex [file:<data>/raw/AGG/AGG_2016.json.gz, ... 339 entries]
 ReadSchema: struct<latitude:double,longitude:double,elevation:double,utc_offset_seconds:int,hourly:struct<time:array<string>,temperature_2m:array<double>,relative_humidity_2m:array<double>,dew_point_2m:array<double>,apparent_temperature:array<double>,precipitation:array<double>,rain:array<double>,weather_code:array<double>,cloud_cover:array<double>,wind_speed_10m:array<double>,wind_gusts_10m:array<double>>>
 
 (6) Project [codegen id : 1]
@@ -1147,7 +1147,7 @@ Input [28]: [location_id#8, location_name#2173, site_name#2174, region#2177, is_
 
 (205) Execute InsertIntoHadoopFsRelationCommand
 Input: []
-Arguments: file:/home/havan/omniVoice/Data_1/Big-data-cp4/data/clean/hourly, false, [location_id#8, year#2169], Parquet, [__partition_columns=["location_id","year"], path=*********(redacted)], Overwrite, [location_id, location_name, site_name, region, is_core, latitude, longitude, grid_latitude, grid_longitude, elevation_m, ts, date, precip_date, year, month, hour, temperature_2m, relative_humidity_2m, dew_point_2m, apparent_temperature, precipitation, rain, weather_code, cloud_cover, wind_speed_10m, ... 3 more fields]
+Arguments: file:<data>/clean/hourly, false, [location_id#8, year#2169], Parquet, [__partition_columns=["location_id","year"], path=*********(redacted)], Overwrite, [location_id, location_name, site_name, region, is_core, latitude, longitude, grid_latitude, grid_longitude, elevation_m, ts, date, precip_date, year, month, hour, temperature_2m, relative_humidity_2m, dew_point_2m, apparent_temperature, precipitation, rain, weather_code, cloud_cover, wind_speed_10m, ... 3 more fields]
 
 (206) AdaptiveSparkPlan
 Output: []

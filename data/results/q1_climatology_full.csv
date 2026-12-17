@@ -31,7 +31,7 @@ CBG,Cao Bằng,Cao Bằng,Đông Bắc,False,5,27.1,24.84,28.48,10
 CBG,Cao Bằng,Cao Bằng,Đông Bắc,False,6,28.92,28.42,29.45,10
 CBG,Cao Bằng,Cao Bằng,Đông Bắc,False,7,29.16,28.26,30.0,10
 CBG,Cao Bằng,Cao Bằng,Đông Bắc,False,8,28.66,28.26,29.18,10
-CBG,Cao Bằng,Cao Bằng,Đông Bắc,False,9,27.77,27.16,28.41,10
+CBG,Cao Bằng,Cao Bằng,Đông Bắc,False,9,27.77,27.16,28.42,10
 CBG,Cao Bằng,Cao Bằng,Đông Bắc,False,10,24.49,23.01,26.13,10
 CBG,Cao Bằng,Cao Bằng,Đông Bắc,False,11,21.15,19.62,23.23,10
 CBG,Cao Bằng,Cao Bằng,Đông Bắc,False,12,16.79,15.04,18.67,10
@@ -57,7 +57,7 @@ CTO,Cần Thơ,Cần Thơ,Đồng bằng sông Cửu Long,True,7,27.67,27.3,28.1
 CTO,Cần Thơ,Cần Thơ,Đồng bằng sông Cửu Long,True,8,27.76,27.28,28.4,10
 CTO,Cần Thơ,Cần Thơ,Đồng bằng sông Cửu Long,True,9,27.44,27.06,27.89,10
 CTO,Cần Thơ,Cần Thơ,Đồng bằng sông Cửu Long,True,10,27.42,26.71,27.9,10
-CTO,Cần Thơ,Cần Thơ,Đồng bằng sông Cửu Long,True,11,27.38,26.85,28.0,10
+CTO,Cần Thơ,Cần Thơ,Đồng bằng sông Cửu Long,True,11,27.39,26.85,28.0,10
 CTO,Cần Thơ,Cần Thơ,Đồng bằng sông Cửu Long,True,12,26.57,25.96,27.56,10
 DBN,Điện Biên,Điện Biên Phủ,Tây Bắc,True,1,18.62,16.81,20.95,10
 DBN,Điện Biên,Điện Biên Phủ,Tây Bắc,True,2,20.33,17.54,22.93,10
@@ -90,11 +90,11 @@ DNG,Đà Nẵng,Đà Nẵng,Nam Trung Bộ,True,4,27.09,25.81,29.14,10
 DNG,Đà Nẵng,Đà Nẵng,Nam Trung Bộ,True,5,29.13,27.94,29.97,10
 DNG,Đà Nẵng,Đà Nẵng,Nam Trung Bộ,True,6,30.54,29.72,31.69,10
 DNG,Đà Nẵng,Đà Nẵng,Nam Trung Bộ,True,7,30.18,29.16,31.14,10
-DNG,Đà Nẵng,Đà Nẵng,Nam Trung Bộ,True,8,30.24,29.25,30.99,10
+DNG,Đà Nẵng,Đà Nẵng,Nam Trung Bộ,True,8,30.25,29.25,30.99,10
 DNG,Đà Nẵng,Đà Nẵng,Nam Trung Bộ,True,9,28.81,28.08,29.61,10
 DNG,Đà Nẵng,Đà Nẵng,Nam Trung Bộ,True,10,26.95,26.26,27.63,10
 DNG,Đà Nẵng,Đà Nẵng,Nam Trung Bộ,True,11,25.51,24.67,26.06,10
-DNG,Đà Nẵng,Đà Nẵng,Nam Trung Bộ,True,12,23.29,22.71,24.54,10
+DNG,Đà Nẵng,Đà Nẵng,Nam Trung Bộ,True,12,23.3,22.71,24.54,10
 DNI,Đồng Nai,Biên Hòa,Đông Nam Bộ,False,1,27.36,26.28,28.47,10
 DNI,Đồng Nai,Biên Hòa,Đông Nam Bộ,False,2,27.92,26.52,28.97,10
 DNI,Đồng Nai,Biên Hòa,Đông Nam Bộ,False,3,28.87,27.51,29.77,10
@@ -105,7 +105,7 @@ DNI,Đồng Nai,Biên Hòa,Đông Nam Bộ,False,7,27.81,27.52,28.29,10
 DNI,Đồng Nai,Biên Hòa,Đông Nam Bộ,False,8,27.88,27.35,28.67,10
 DNI,Đồng Nai,Biên Hòa,Đông Nam Bộ,False,9,27.54,27.16,28.32,10
 DNI,Đồng Nai,Biên Hòa,Đông Nam Bộ,False,10,27.47,26.66,28.1,10
-DNI,Đồng Nai,Biên Hòa,Đông Nam Bộ,False,11,27.51,26.89,28.06,10
+DNI,Đồng Nai,Biên Hòa,Đông Nam Bộ,False,11,27.52,26.89,28.06,10
 DNI,Đồng Nai,Biên Hòa,Đông Nam Bộ,False,12,27.04,26.47,27.96,10
 DTP,Đồng Tháp,Mỹ Tho,Đồng bằng sông Cửu Long,False,1,26.44,25.41,27.26,10
 DTP,Đồng Tháp,Mỹ Tho,Đồng bằng sông Cửu Long,False,2,26.77,25.61,27.75,10
@@ -141,7 +141,7 @@ HCM,TP. Hồ Chí Minh,TP. Hồ Chí Minh,Đông Nam Bộ,True,7,27.9,27.61,28.3
 HCM,TP. Hồ Chí Minh,TP. Hồ Chí Minh,Đông Nam Bộ,True,8,27.96,27.44,28.73,10
 HCM,TP. Hồ Chí Minh,TP. Hồ Chí Minh,Đông Nam Bộ,True,9,27.62,27.25,28.31,10
 HCM,TP. Hồ Chí Minh,TP. Hồ Chí Minh,Đông Nam Bộ,True,10,27.52,26.74,28.13,10
-HCM,TP. Hồ Chí Minh,TP. Hồ Chí Minh,Đông Nam Bộ,True,11,27.51,26.91,28.05,10
+HCM,TP. Hồ Chí Minh,TP. Hồ Chí Minh,Đông Nam Bộ,True,11,27.52,26.91,28.05,10
 HCM,TP. Hồ Chí Minh,TP. Hồ Chí Minh,Đông Nam Bộ,True,12,26.9,26.45,27.79,10
 HNI,Hà Nội,Hà Nội,Đồng bằng sông Hồng,True,1,17.82,15.94,19.49,10
 HNI,Hà Nội,Hà Nội,Đồng bằng sông Hồng,True,2,18.67,14.92,21.92,10
@@ -172,7 +172,7 @@ HTH,Hà Tĩnh,Hà Tĩnh,Bắc Trung Bộ,False,2,20.18,17.54,23.49,10
 HTH,Hà Tĩnh,Hà Tĩnh,Bắc Trung Bộ,False,3,23.11,21.42,24.54,10
 HTH,Hà Tĩnh,Hà Tĩnh,Bắc Trung Bộ,False,4,26.42,23.98,29.76,10
 HTH,Hà Tĩnh,Hà Tĩnh,Bắc Trung Bộ,False,5,28.98,27.12,29.86,10
-HTH,Hà Tĩnh,Hà Tĩnh,Bắc Trung Bộ,False,6,31.26,30.06,32.62,10
+HTH,Hà Tĩnh,Hà Tĩnh,Bắc Trung Bộ,False,6,31.26,30.07,32.62,10
 HTH,Hà Tĩnh,Hà Tĩnh,Bắc Trung Bộ,False,7,30.48,29.1,31.64,10
 HTH,Hà Tĩnh,Hà Tĩnh,Bắc Trung Bộ,False,8,30.16,29.24,31.38,10
 HTH,Hà Tĩnh,Hà Tĩnh,Bắc Trung Bộ,False,9,28.61,28.01,29.72,10
@@ -214,7 +214,7 @@ KHA,Khánh Hòa,Nha Trang,Nam Trung Bộ,True,8,30.02,28.79,30.85,10
 KHA,Khánh Hòa,Nha Trang,Nam Trung Bộ,True,9,28.99,28.05,29.56,10
 KHA,Khánh Hòa,Nha Trang,Nam Trung Bộ,True,10,27.82,26.98,28.2,10
 KHA,Khánh Hòa,Nha Trang,Nam Trung Bộ,True,11,26.76,26.17,27.5,10
-KHA,Khánh Hòa,Nha Trang,Nam Trung Bộ,True,12,25.26,24.47,26.63,10
+KHA,Khánh Hòa,Nha Trang,Nam Trung Bộ,True,12,25.27,24.47,26.63,10
 LCI,Lào Cai,Yên Bái,Tây Bắc,False,1,17.63,15.7,19.13,10
 LCI,Lào Cai,Yên Bái,Tây Bắc,False,2,18.48,15.35,21.28,10
 LCI,Lào Cai,Yên Bái,Tây Bắc,False,3,22.05,20.63,22.77,10
@@ -231,7 +231,7 @@ LCU,Lai Châu,Lai Châu,Tây Bắc,False,1,14.82,12.83,16.59,10
 LCU,Lai Châu,Lai Châu,Tây Bắc,False,2,16.0,13.64,18.49,10
 LCU,Lai Châu,Lai Châu,Tây Bắc,False,3,19.56,18.7,20.62,10
 LCU,Lai Châu,Lai Châu,Tây Bắc,False,4,22.54,19.7,26.53,10
-LCU,Lai Châu,Lai Châu,Tây Bắc,False,5,24.46,22.67,25.67,10
+LCU,Lai Châu,Lai Châu,Tây Bắc,False,5,24.47,22.67,25.67,10
 LCU,Lai Châu,Lai Châu,Tây Bắc,False,6,25.21,24.46,25.74,10
 LCU,Lai Châu,Lai Châu,Tây Bắc,False,7,25.37,24.75,26.05,10
 LCU,Lai Châu,Lai Châu,Tây Bắc,False,8,25.08,24.71,25.81,10
@@ -257,9 +257,9 @@ LSN,Lạng Sơn,Lạng Sơn,Đông Bắc,False,3,19.96,18.34,21.05,10
 LSN,Lạng Sơn,Lạng Sơn,Đông Bắc,False,4,23.41,20.14,25.95,10
 LSN,Lạng Sơn,Lạng Sơn,Đông Bắc,False,5,26.28,24.19,27.68,10
 LSN,Lạng Sơn,Lạng Sơn,Đông Bắc,False,6,28.28,27.82,29.22,10
-LSN,Lạng Sơn,Lạng Sơn,Đông Bắc,False,7,28.29,27.32,29.03,10
+LSN,Lạng Sơn,Lạng Sơn,Đông Bắc,False,7,28.3,27.32,29.03,10
 LSN,Lạng Sơn,Lạng Sơn,Đông Bắc,False,8,27.62,27.22,28.12,10
-LSN,Lạng Sơn,Lạng Sơn,Đông Bắc,False,9,26.88,26.51,27.45,10
+LSN,Lạng Sơn,Lạng Sơn,Đông Bắc,False,9,26.89,26.51,27.45,10
 LSN,Lạng Sơn,Lạng Sơn,Đông Bắc,False,10,23.59,22.01,25.03,10
 LSN,Lạng Sơn,Lạng Sơn,Đông Bắc,False,11,20.58,18.65,22.79,10
 LSN,Lạng Sơn,Lạng Sơn,Đông Bắc,False,12,16.2,14.17,18.35,10
@@ -268,7 +268,7 @@ NAN,Nghệ An,Vinh,Bắc Trung Bộ,True,2,19.72,16.89,23.12,10
 NAN,Nghệ An,Vinh,Bắc Trung Bộ,True,3,22.69,20.78,24.08,10
 NAN,Nghệ An,Vinh,Bắc Trung Bộ,True,4,26.13,23.69,29.15,10
 NAN,Nghệ An,Vinh,Bắc Trung Bộ,True,5,29.14,27.5,29.97,10
-NAN,Nghệ An,Vinh,Bắc Trung Bộ,True,6,31.49,30.42,32.55,10
+NAN,Nghệ An,Vinh,Bắc Trung Bộ,True,6,31.5,30.42,32.55,10
 NAN,Nghệ An,Vinh,Bắc Trung Bộ,True,7,30.82,29.63,32.46,10
 NAN,Nghệ An,Vinh,Bắc Trung Bộ,True,8,30.15,29.56,31.45,10
 NAN,Nghệ An,Vinh,Bắc Trung Bộ,True,9,28.87,28.33,29.82,10
@@ -286,7 +286,7 @@ NBH,Ninh Bình,Ninh Bình,Đồng bằng sông Hồng,False,8,29.46,28.77,30.62,
 NBH,Ninh Bình,Ninh Bình,Đồng bằng sông Hồng,False,9,28.42,28.04,28.97,10
 NBH,Ninh Bình,Ninh Bình,Đồng bằng sông Hồng,False,10,25.64,24.13,27.04,10
 NBH,Ninh Bình,Ninh Bình,Đồng bằng sông Hồng,False,11,22.91,20.96,24.95,10
-NBH,Ninh Bình,Ninh Bình,Đồng bằng sông Hồng,False,12,19.01,17.22,20.79,10
+NBH,Ninh Bình,Ninh Bình,Đồng bằng sông Hồng,False,12,19.02,17.22,20.79,10
 PTO,Phú Thọ,Việt Trì,Đông Bắc,False,1,17.95,15.96,19.64,10
 PTO,Phú Thọ,Việt Trì,Đông Bắc,False,2,18.81,15.28,21.98,10
 PTO,Phú Thọ,Việt Trì,Đông Bắc,False,3,22.24,20.57,23.05,10
@@ -351,7 +351,7 @@ THA,Thanh Hóa,Thanh Hóa,Bắc Trung Bộ,False,1,18.55,16.48,20.39,10
 THA,Thanh Hóa,Thanh Hóa,Bắc Trung Bộ,False,2,19.31,16.26,22.66,10
 THA,Thanh Hóa,Thanh Hóa,Bắc Trung Bộ,False,3,22.4,20.36,23.73,10
 THA,Thanh Hóa,Thanh Hóa,Bắc Trung Bộ,False,4,25.78,22.85,29.15,10
-THA,Thanh Hóa,Thanh Hóa,Bắc Trung Bộ,False,5,29.03,27.48,30.26,10
+THA,Thanh Hóa,Thanh Hóa,Bắc Trung Bộ,False,5,29.04,27.48,30.26,10
 THA,Thanh Hóa,Thanh Hóa,Bắc Trung Bộ,False,6,31.38,30.54,32.49,10
 THA,Thanh Hóa,Thanh Hóa,Bắc Trung Bộ,False,7,30.55,29.13,32.22,10
 THA,Thanh Hóa,Thanh Hóa,Bắc Trung Bộ,False,8,29.74,29.03,31.21,10
@@ -398,7 +398,7 @@ TQG,Tuyên Quang,Tuyên Quang,Đông Bắc,False,12,18.51,16.93,20.17,10
 VLG,Vĩnh Long,Vĩnh Long,Đồng bằng sông Cửu Long,False,1,26.49,25.53,27.42,10
 VLG,Vĩnh Long,Vĩnh Long,Đồng bằng sông Cửu Long,False,2,26.93,25.83,27.97,10
 VLG,Vĩnh Long,Vĩnh Long,Đồng bằng sông Cửu Long,False,3,28.12,27.04,28.94,10
-VLG,Vĩnh Long,Vĩnh Long,Đồng bằng sông Cửu Long,False,4,29.24,28.25,30.5,10
+VLG,Vĩnh Long,Vĩnh Long,Đồng bằng sông Cửu Long,False,4,29.25,28.25,30.5,10
 VLG,Vĩnh Long,Vĩnh Long,Đồng bằng sông Cửu Long,False,5,29.02,28.04,30.01,10
 VLG,Vĩnh Long,Vĩnh Long,Đồng bằng sông Cửu Long,False,6,28.2,27.75,28.95,10
 VLG,Vĩnh Long,Vĩnh Long,Đồng bằng sông Cửu Long,False,7,27.73,27.37,28.26,10

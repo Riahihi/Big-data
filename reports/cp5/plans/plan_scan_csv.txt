@@ -11,7 +11,7 @@ AdaptiveSparkPlan (7)
 (1) Scan csv 
 Output [4]: [region#708, year#718, temperature_2m#721, precipitation#725]
 Batched: false
-Location: InMemoryFileIndex [file:/home/havan/omniVoice/Data_1/Big-data-cp5/data/bench_cp5/csv]
+Location: InMemoryFileIndex [file:<data>/bench_cp5/csv]
 ReadSchema: struct<region:string,year:int,temperature_2m:double,precipitation:double>
 
 (2) HashAggregate

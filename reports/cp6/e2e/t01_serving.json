@@ -1,0 +1,37 @@
+{
+ "question": "Top 3 tỉnh/thành có tổng lượng mưa lớn nhất tháng 10/2020",
+ "query": "SELECT location_id, location_name, region, total_precip_mm, rain_days, max_daily_precip_mm, is_complete_month\nFROM gold_monthly_climate\nWHERE year = 2020 AND month = 10\nORDER BY total_precip_mm DESC, location_id\nLIMIT 3",
+ "unit": "mm (tổng lượng mưa tháng)",
+ "source_table": "data/gold/monthly_climate",
+ "snapshot_id": "51348fca0136",
+ "generated_at": "2026-12-17T07:00:07",
+ "rows": [
+  {
+   "location_id": "HUE",
+   "location_name": "Huế",
+   "region": "Bắc Trung Bộ",
+   "total_precip_mm": 1282.9,
+   "rain_days": 27,
+   "max_daily_precip_mm": 119.9,
+   "is_complete_month": true
+  },
+  {
+   "location_id": "DNG",
+   "location_name": "Đà Nẵng",
+   "region": "Nam Trung Bộ",
+   "total_precip_mm": 1115.3,
+   "rain_days": 29,
+   "max_daily_precip_mm": 166.0,
+   "is_complete_month": true
+  },
+  {
+   "location_id": "HNI",
+   "location_name": "Hà Nội",
+   "region": "Đồng bằng sông Hồng",
+   "total_precip_mm": 339.4,
+   "rain_days": 18,
+   "max_daily_precip_mm": 88.7,
+   "is_complete_month": true
+  }
+ ]
+}

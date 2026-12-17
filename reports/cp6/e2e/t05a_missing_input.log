@@ -1,0 +1,13 @@
+$ python run_pipeline.py --data-dir <sandbox>/data --reports-dir <sandbox>/reports --threads 4 --skip-ingest --only clean analysis storage --year 2020 --month 10 --top 3
+exit_code=2
+elapsed_s=0.7
+run_id=-
+
+Thư mục dữ liệu: <sandbox>/data   báo cáo: <sandbox>/reports
+  OK   Python   3.12.5
+  OK   PySpark  4.0.1
+  OK   Java     openjdk version "17.0.21.1" 2026-11-17
+  LỖI  Bronze   manifest 3 file gốc, 26,346 dòng, snapshot 51348fca0136  -> thiếu 3/3 file, vd ['raw/DNG/DNG_2020.json.gz', 'raw/HNI/HNI_2020.json.gz', 'raw/HUE/HUE_2020.json.gz']
+
+[stderr]
+Môi trường hoặc dữ liệu chưa đạt, dừng (mã 2). Xem mục 'Lỗi thường gặp' trong README.

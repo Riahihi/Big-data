@@ -1,0 +1,111 @@
+{
+ "sandbox": "<sandbox> = thư mục tạm, xóa sau khi chạy",
+ "started_at": "2026-12-17T06:58:04+00:00",
+ "oracle_matches_expected_json": true,
+ "run1": {
+  "silver_rows": 26352,
+  "silver_keys": 26352,
+  "silver_hash": "f95193b04962f991",
+  "rejects_rows": 1,
+  "rejects_hash": "2c59c6659e155d5b",
+  "gold_rows": 36,
+  "gold_hash": "55997a1bd32700e0",
+  "q1_monthly_temp_full_hash": "4a3d50c2f0eb3391",
+  "q2_monthly_precip_full_hash": "9469da1f66021d23",
+  "q1_climatology_full_hash": "1071006facec99ab",
+  "serving_json": "62bab2d64b84edcc",
+  "serving_rows": "049886935a142ef3",
+  "staging_leftovers": []
+ },
+ "gold_vs_oracle": {
+  "rows": 36,
+  "key_mismatch": false,
+  "cells_diff": 0
+ },
+ "silver_vs_oracle": {
+  "rows": 26352,
+  "key_mismatch": false,
+  "cells_diff": 0
+ },
+ "quality_actual": {
+  "rejects": [
+   {
+    "location_id": "HUE",
+    "ts": "2020-03-01T10:00",
+    "reject_reason": "duplicate_key"
+   }
+  ],
+  "missing_rows": 7,
+  "out_of_range_total": 3,
+  "rows_imputed": 5,
+  "null_after_clean": {
+   "temperature_2m": 5,
+   "relative_humidity_2m": 5,
+   "dew_point_2m": 5,
+   "apparent_temperature": 5,
+   "precipitation": 9
+  }
+ },
+ "reconciliation": {
+  "input": 26346,
+  "accepted": 26345,
+  "rejected": 1,
+  "silver": 26352,
+  "filled": 7,
+  "precip_silver": 86427,
+  "precip_gold": 86427,
+  "temp_silver": 6898250,
+  "temp_gold": 6898250,
+  "serving_vs_gold": true,
+  "quality_gate": "9/9"
+ },
+ "run2": {
+  "silver_rows": 26352,
+  "silver_keys": 26352,
+  "silver_hash": "f95193b04962f991",
+  "rejects_rows": 1,
+  "rejects_hash": "2c59c6659e155d5b",
+  "gold_rows": 36,
+  "gold_hash": "55997a1bd32700e0",
+  "q1_monthly_temp_full_hash": "4a3d50c2f0eb3391",
+  "q2_monthly_precip_full_hash": "9469da1f66021d23",
+  "q1_climatology_full_hash": "1071006facec99ab",
+  "serving_json": "2968eaadb50e329f",
+  "serving_rows": "049886935a142ef3",
+  "staging_leftovers": []
+ },
+ "t05": {
+  "a thiếu input": {
+   "exit": 2,
+   "passed": true
+  },
+  "b Bronze bị sửa": {
+   "exit": 1,
+   "passed": true
+  },
+  "c cấu hình sai năm": {
+   "exit": 1,
+   "passed": true
+  },
+  "d Silver mất 1 partition": {
+   "exit": 1,
+   "passed": true
+  }
+ },
+ "recover": {
+  "silver_rows": 26352,
+  "silver_keys": 26352,
+  "silver_hash": "f95193b04962f991",
+  "rejects_rows": 1,
+  "rejects_hash": "2c59c6659e155d5b",
+  "gold_rows": 36,
+  "gold_hash": "55997a1bd32700e0",
+  "q1_monthly_temp_full_hash": "4a3d50c2f0eb3391",
+  "q2_monthly_precip_full_hash": "9469da1f66021d23",
+  "q1_climatology_full_hash": "1071006facec99ab",
+  "serving_json": "ffe86ea6cc6e1ebe",
+  "serving_rows": "049886935a142ef3",
+  "staging_leftovers": []
+ },
+ "finished_at": "2026-12-17T07:04:32+00:00"
+}

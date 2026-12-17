@@ -40,7 +40,7 @@ CTO,2022,2,Cần Thơ,Cần Thơ,Đồng bằng sông Cửu Long,True,27.6,23.9,
 CTO,2022,3,Cần Thơ,Cần Thơ,Đồng bằng sông Cửu Long,True,28.12,23.8,34.1,744,32.19,25.36,31,100.0,2022-03
 CTO,2022,4,Cần Thơ,Cần Thơ,Đồng bằng sông Cửu Long,True,28.15,24.4,33.8,720,31.91,25.65,30,100.0,2022-04
 CTO,2022,5,Cần Thơ,Cần Thơ,Đồng bằng sông Cửu Long,True,27.98,24.8,33.9,744,31.29,25.97,31,100.0,2022-05
-CTO,2022,6,Cần Thơ,Cần Thơ,Đồng bằng sông Cửu Long,True,28.12,24.2,33.4,720,32.02,25.81,30,100.0,2022-06
+CTO,2022,6,Cần Thơ,Cần Thơ,Đồng bằng sông Cửu Long,True,28.13,24.2,33.4,720,32.02,25.81,30,100.0,2022-06
 CTO,2022,7,Cần Thơ,Cần Thơ,Đồng bằng sông Cửu Long,True,27.37,24.1,32.8,744,30.52,25.36,31,100.0,2022-07
 CTO,2022,8,Cần Thơ,Cần Thơ,Đồng bằng sông Cửu Long,True,27.37,23.9,32.6,744,30.79,25.22,31,100.0,2022-08
 CTO,2022,9,Cần Thơ,Cần Thơ,Đồng bằng sông Cửu Long,True,27.06,23.9,33.2,720,30.64,25.17,30,100.0,2022-09
@@ -189,7 +189,7 @@ HCM,2019,7,TP. Hồ Chí Minh,TP. Hồ Chí Minh,Đông Nam Bộ,True,27.94,24.4
 HCM,2019,8,TP. Hồ Chí Minh,TP. Hồ Chí Minh,Đông Nam Bộ,True,27.6,24.7,33.8,744,31.17,25.53,31,100.0,2019-08
 HCM,2019,9,TP. Hồ Chí Minh,TP. Hồ Chí Minh,Đông Nam Bộ,True,27.56,24.3,33.9,720,31.33,25.3,30,100.0,2019-09
 HCM,2019,10,TP. Hồ Chí Minh,TP. Hồ Chí Minh,Đông Nam Bộ,True,27.99,24.5,32.8,744,31.72,25.45,31,100.0,2019-10
-HCM,2019,11,TP. Hồ Chí Minh,TP. Hồ Chí Minh,Đông Nam Bộ,True,27.04,21.8,32.3,720,30.72,24.24,30,100.0,2019-11
+HCM,2019,11,TP. Hồ Chí Minh,TP. Hồ Chí Minh,Đông Nam Bộ,True,27.05,21.8,32.3,720,30.72,24.24,30,100.0,2019-11
 HCM,2019,12,TP. Hồ Chí Minh,TP. Hồ Chí Minh,Đông Nam Bộ,True,26.57,21.0,33.0,744,30.93,22.97,31,100.0,2019-12
 HCM,2020,1,TP. Hồ Chí Minh,TP. Hồ Chí Minh,Đông Nam Bộ,True,27.3,22.1,34.2,744,32.14,23.58,31,100.0,2020-01
 HCM,2020,2,TP. Hồ Chí Minh,TP. Hồ Chí Minh,Đông Nam Bộ,True,27.5,21.0,33.6,696,32.57,23.32,29,100.0,2020-02

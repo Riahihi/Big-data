@@ -92,8 +92,8 @@ def parse_event_log(paths):
                 "exec": stage_exec.get(s["Stage ID"]),
             }
         elif ev.endswith("SparkListenerSQLExecutionStart"):
-            sql.append({"id": e.get("executionId"), "description": e.get("description", ""),
-                        "plan": e.get("physicalPlanDescription", "")})
+            sql.append({"id": e.get("executionId"), "description": hide(e.get("description", "")),
+                        "plan": hide(e.get("physicalPlanDescription", ""))})
     window_ids = {sid for sid, s in stages.items() if "Window" in s["scopes"]}
     durs = [t["dur_ms"] for t in tasks]
     return {
@@ -110,6 +110,13 @@ def parse_event_log(paths):
         "max_task_s": round(max(durs) / 1000, 2) if durs else 0,
         "median_task_s": round(statistics.median(durs) / 1000, 3) if durs else 0,
     }, stages, sql
+
+
+def hide(text):
+    """Bỏ thư mục home và thư mục repo khỏi plan, call site"""
+    for real, alias in ((HERE, "<repo>"), (Path.home(), "~")):
+        text = text.replace(str(real), alias)
+    return text
 
 
 def plan_summary(stages, sql):

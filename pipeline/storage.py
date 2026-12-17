@@ -17,7 +17,6 @@ import argparse
 import json
 import sys
 import time
-from contextlib import redirect_stdout
 from datetime import datetime
 from pathlib import Path
 
@@ -30,7 +29,7 @@ from pyspark.sql import functions as F
 from pipeline import config as C
 from pipeline.bronze import BronzeError, require_bronze
 from pipeline.publish import discard, publish, staging
-from pipeline.spark_utils import get_spark
+from pipeline.spark_utils import get_spark, save_plan
 
 SILVER = C.CLEAN_DIR / "hourly"
 REJECTS = C.CLEAN_DIR / "rejects"
@@ -115,11 +114,6 @@ def gold_frame(df: DataFrame):
     return df.select(*GOLD_COLS).toPandas().sort_values(GOLD_KEY).reset_index(drop=True)
 
 
-def explain_to(df: DataFrame, path: Path):
-    with path.open("w", encoding="utf-8") as f, redirect_stdout(f):
-        df.explain("formatted")
-
-
 # ---------- Báo cáo bố cục lưu trữ ----------
 def short_path(path: Path):
     """Đường dẫn tương đối để ghi vào báo cáo (không lộ thư mục home)"""
@@ -189,7 +183,7 @@ def main():
     served = spark.sql(sql)
     served_rows = [r.asDict() for r in served.collect()]
     expected = serving_from_silver(silver, a.year, a.month, a.top)
-    explain_to(served, OUT / "plan_serving.txt")
+    save_plan(served, OUT / "plan_serving.txt")
 
     # Quality gate
     s = with_tenths(silver)

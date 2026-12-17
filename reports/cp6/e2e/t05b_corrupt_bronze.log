@@ -1,0 +1,8 @@
+$ python pipeline/clean.py
+exit_code=1
+elapsed_s=0.6
+run_id=-
+
+
+[stderr]
+clean dừng, chưa ghi gì: Bronze không khớp manifest: 1 file sai sha256, vd ['raw/HNI/HNI_2020.json.gz']

@@ -1,0 +1,31 @@
+== Physical Plan ==
+TakeOrderedAndProject (5)
++- * Project (4)
+   +- * Filter (3)
+      +- * ColumnarToRow (2)
+         +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [9]: [location_id#28, location_name#29, region#30, year#31, month#32, total_precip_mm#39, rain_days#40L, max_daily_precip_mm#41, is_complete_month#45]
+Batched: true
+Location: InMemoryFileIndex [file:<data>/gold/monthly_climate]
+PushedFilters: [IsNotNull(year), IsNotNull(month), EqualTo(year,2020), EqualTo(month,10)]
+ReadSchema: struct<location_id:string,location_name:string,region:string,year:int,month:int,total_precip_mm:double,rain_days:bigint,max_daily_precip_mm:double,is_complete_month:boolean>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [9]: [location_id#28, location_name#29, region#30, year#31, month#32, total_precip_mm#39, rain_days#40L, max_daily_precip_mm#41, is_complete_month#45]
+
+(3) Filter [codegen id : 1]
+Input [9]: [location_id#28, location_name#29, region#30, year#31, month#32, total_precip_mm#39, rain_days#40L, max_daily_precip_mm#41, is_complete_month#45]
+Condition : (((isnotnull(year#31) AND isnotnull(month#32)) AND (year#31 = 2020)) AND (month#32 = 10))
+
+(4) Project [codegen id : 1]
+Output [7]: [location_id#28, location_name#29, region#30, total_precip_mm#39, rain_days#40L, max_daily_precip_mm#41, is_complete_month#45]
+Input [9]: [location_id#28, location_name#29, region#30, year#31, month#32, total_precip_mm#39, rain_days#40L, max_daily_precip_mm#41, is_complete_month#45]
+
+(5) TakeOrderedAndProject
+Input [7]: [location_id#28, location_name#29, region#30, total_precip_mm#39, rain_days#40L, max_daily_precip_mm#41, is_complete_month#45]
+Arguments: 5, [total_precip_mm#39 DESC NULLS LAST, location_id#28 ASC NULLS FIRST], [location_id#28, location_name#29, region#30, total_precip_mm#39, rain_days#40L, max_daily_precip_mm#41, is_complete_month#45]
+
+

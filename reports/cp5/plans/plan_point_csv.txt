@@ -13,7 +13,7 @@ AdaptiveSparkPlan (9)
 (1) Scan csv 
 Output [5]: [year#126, month#127, temperature_2m#129, precipitation#133, location_id#141]
 Batched: false
-Location: InMemoryFileIndex [file:/home/havan/omniVoice/Data_1/Big-data-cp5/data/bench_cp5/csv]
+Location: InMemoryFileIndex [file:<data>/bench_cp5/csv]
 PushedFilters: [IsNotNull(location_id), IsNotNull(year), EqualTo(location_id,HUE), EqualTo(year,2020)]
 ReadSchema: struct<year:int,month:int,temperature_2m:double,precipitation:double,location_id:string>
 

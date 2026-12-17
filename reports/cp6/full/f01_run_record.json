@@ -1,0 +1,77 @@
+{
+ "run_id": "20261217T065805Z-1ee766",
+ "started_at": "2026-12-17T06:58:05+00:00",
+ "commit": "f1b002f",
+ "config": {
+  "steps": [
+   "clean",
+   "analysis",
+   "storage"
+  ],
+  "data_dir": "data",
+  "reports_dir": "reports",
+  "spark_threads": 8,
+  "spark_driver_memory": "8g",
+  "serving_args": []
+ },
+ "env": {
+  "python": "3.12.5",
+  "pyspark": "4.0.1",
+  "java": 17,
+  "os": "Linux 5.15.0-208-generic"
+ },
+ "input": {
+  "snapshot_id": "3d01598cff1f",
+  "files": 340,
+  "rows": 2980848,
+  "bronze_ok": true
+ },
+ "steps": [
+  {
+   "step": "clean",
+   "status": "SUCCESS",
+   "exit_code": 0,
+   "elapsed_s": 121.9,
+   "log": "data/logs/20261217T065805Z-1ee766/clean.log",
+   "metrics": {
+    "snapshot_id": "3d01598cff1f",
+    "raw_rows": 2980848,
+    "accepted_rows": 2980848,
+    "rejected_rows": 0,
+    "clean_rows": 2980848,
+    "missing_rows": 0,
+    "rows_imputed": 0,
+    "out_of_range_total": 0
+   }
+  },
+  {
+   "step": "analysis",
+   "status": "SUCCESS",
+   "exit_code": 0,
+   "elapsed_s": 49.2,
+   "log": "data/logs/20261217T065805Z-1ee766/analysis.log",
+   "metrics": {
+    "daily_rows": 124202,
+    "q1_rows": 4080,
+    "q2_rows": 4080
+   }
+  },
+  {
+   "step": "storage",
+   "status": "SUCCESS",
+   "exit_code": 0,
+   "elapsed_s": 49.7,
+   "log": "data/logs/20261217T065805Z-1ee766/storage.log",
+   "metrics": {
+    "quality": "9/9 PASS",
+    "gold_rows": 4080,
+    "serving_rows": 5,
+    "serving_top1": "NBH"
+   }
+  }
+ ],
+ "status": "SUCCESS",
+ "exit_code": 0,
+ "elapsed_s": 221.7,
+ "finished_at": "2026-12-17T07:01:46+00:00"
+}

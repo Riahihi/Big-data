@@ -1,0 +1,19 @@
+$ python run_pipeline.py --data-dir <sandbox>/data --reports-dir <sandbox>/reports --threads 4 --only storage --year 2019 --month 10
+exit_code=1
+elapsed_s=1.1
+run_id=20261217T070221Z-c65f43
+
+Thư mục dữ liệu: <sandbox>/data   báo cáo: <sandbox>/reports
+  OK   Python   3.12.5
+  OK   PySpark  4.0.1
+  OK   Java     openjdk version "17.0.21.1" 2026-11-17
+  OK   Bronze   manifest 3 file gốc, 26,346 dòng, snapshot 51348fca0136
+run_id = 20261217T070221Z-c65f43
+
+=== [storage] Gold + serving + quality gate ===
+storage dừng: snapshot không có năm 2019 (chỉ có 2020-2020)
+
+run_id 20261217T070221Z-c65f43: FAILED sau 0.5s, log ở <sandbox>/data/logs/20261217T070221Z-c65f43
+
+[stderr]
+Bước storage thất bại (mã 1): storage dừng: snapshot không có năm 2019 (chỉ có 2020-2020)

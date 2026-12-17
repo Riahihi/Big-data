@@ -18,7 +18,6 @@ import os
 import statistics
 import sys
 import time
-from contextlib import redirect_stdout
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -27,7 +26,7 @@ sys.path.insert(0, str(ROOT))
 
 from pipeline import config as C
 from pipeline.bronze import verify_bronze
-from pipeline.spark_utils import get_spark
+from pipeline.spark_utils import get_spark, save_plan
 from pipeline.storage import GOLD, SERVING_SQL, SILVER, serving_from_silver
 
 MONTHS = [(2020, 10), (2024, 9), (2017, 11), (2022, 10), (2016, 12), (2021, 6), (2019, 8), (2023, 11), (2018, 7)]
@@ -79,8 +78,7 @@ def main():
 
     for name, df in (("silver_spark", serving_from_silver(silver, *MONTHS[0], a.top)),
                      ("gold_spark", spark.sql(SERVING_SQL.format(year=MONTHS[0][0], month=MONTHS[0][1], top=a.top)))):
-        with (out / "plans" / f"{name}.txt").open("w", encoding="utf-8") as f, redirect_stdout(f):
-            df.explain("formatted")
+        save_plan(df, out / "plans" / f"{name}.txt")
 
     load_before = load()
     for v in VARIANTS:

@@ -1,6 +1,6 @@
 {
   "snapshot_id": "3d01598cff1f",
-  "generated_at": "2026-12-09T05:39:13",
+  "generated_at": "2026-12-17T07:05:05",
   "layers": {
     "bronze": {
       "path": "data/raw",
@@ -12,8 +12,8 @@
     "silver": {
       "path": "data/clean/hourly",
       "files": 34,
-      "bytes": 43970707,
-      "avg_file_kb": 1262.9,
+      "bytes": 43973426,
+      "avg_file_kb": 1263.0,
       "leaf_dirs": 34
     },
     "silver_rejects": {
@@ -32,7 +32,7 @@
     }
   },
   "schemas": {
-    "silver": "struct<location_name:string,site_name:string,region:string,is_core:boolean,latitude:decimal(6,4),longitude:decimal(7,4),grid_latitude:double,grid_longitude:double,elevation_m:double,ts:timestamp,date:date,precip_date:date,year:int,month:int,hour:int,temperature_2m:double,relative_humidity_2m:double,dew_point_2m:double,apparent_temperature:double,precipitation:double,rain:double,weather_code:int,cloud_cover:double,wind_speed_10m:double,wind_gusts_10m:double,is_missing_row:boolean,temp_imputed:boolean,location_id:string>",
+    "silver": "struct<location_name:string,site_name:string,region:string,is_core:boolean,latitude:double,longitude:double,grid_latitude:double,grid_longitude:double,elevation_m:double,ts:timestamp,date:date,precip_date:date,year:int,month:int,hour:int,temperature_2m:double,relative_humidity_2m:double,dew_point_2m:double,apparent_temperature:double,precipitation:double,rain:double,weather_code:int,cloud_cover:double,wind_speed_10m:double,wind_gusts_10m:double,is_missing_row:boolean,temp_imputed:boolean,location_id:string>",
     "gold": "struct<location_id:string,location_name:string,region:string,year:int,month:int,n_hours:bigint,temp_sum_tenths:bigint,avg_temp_c:double,min_temp_c:double,max_temp_c:double,precip_tenths:bigint,total_precip_mm:double,rain_days:bigint,max_daily_precip_mm:double,hot_days:bigint,n_days:bigint,n_complete_days:bigint,is_complete_month:boolean,snapshot_id:string>"
   },
   "rows": {
@@ -41,5 +41,5 @@
     "rejects": 0,
     "gold": 4080
   },
-  "elapsed_s": 31.7
+  "elapsed_s": 29.5
 }

@@ -1,0 +1,227 @@
+{
+ "question": "top 5 tỉnh mưa nhiều nhất của 1 tháng, collect() về driver",
+ "snapshot_id": "3d01598cff1f",
+ "rounds": 5,
+ "months": [
+  "10/2020",
+  "09/2024",
+  "11/2017",
+  "10/2022",
+  "12/2016"
+ ],
+ "environment": "Spark 4.0.1 local[8], Python 3.12.5, máy dùng chung 80 lõi",
+ "load_before": 62.2,
+ "load_after": 60.4,
+ "generated_at": "2026-12-17T07:05:46+00:00",
+ "input_size_mb": {
+  "silver": 43.97,
+  "gold": 0.11
+ },
+ "median_s": {
+  "silver_spark": 0.6824,
+  "gold_spark": 0.135,
+  "gold_api": 0.0124
+ },
+ "speedup_vs_silver": {
+  "gold_spark": 5.1,
+  "gold_api": 55.0
+ },
+ "all_valid": true,
+ "runs": [
+  {
+   "variant": "silver_spark",
+   "run_id": 1,
+   "year": 2020,
+   "month": 10,
+   "seconds": 0.6646,
+   "valid": true,
+   "load": 60.4,
+   "top1": [
+    "HTH",
+    2065.6
+   ]
+  },
+  {
+   "variant": "gold_spark",
+   "run_id": 1,
+   "year": 2020,
+   "month": 10,
+   "seconds": 0.212,
+   "valid": true,
+   "load": 60.4,
+   "top1": [
+    "HTH",
+    2065.6
+   ]
+  },
+  {
+   "variant": "gold_api",
+   "run_id": 1,
+   "year": 2020,
+   "month": 10,
+   "seconds": 0.0124,
+   "valid": true,
+   "load": 60.4,
+   "top1": [
+    "HTH",
+    2065.6
+   ]
+  },
+  {
+   "variant": "silver_spark",
+   "run_id": 2,
+   "year": 2024,
+   "month": 9,
+   "seconds": 0.9307,
+   "valid": true,
+   "load": 60.4,
+   "top1": [
+    "NBH",
+    807.8
+   ]
+  },
+  {
+   "variant": "gold_spark",
+   "run_id": 2,
+   "year": 2024,
+   "month": 9,
+   "seconds": 0.1552,
+   "valid": true,
+   "load": 60.4,
+   "top1": [
+    "NBH",
+    807.8
+   ]
+  },
+  {
+   "variant": "gold_api",
+   "run_id": 2,
+   "year": 2024,
+   "month": 9,
+   "seconds": 0.0203,
+   "valid": true,
+   "load": 60.4,
+   "top1": [
+    "NBH",
+    807.8
+   ]
+  },
+  {
+   "variant": "silver_spark",
+   "run_id": 3,
+   "year": 2017,
+   "month": 11,
+   "seconds": 0.8094,
+   "valid": true,
+   "load": 60.4,
+   "top1": [
+    "HUE",
+    1096.0
+   ]
+  },
+  {
+   "variant": "gold_spark",
+   "run_id": 3,
+   "year": 2017,
+   "month": 11,
+   "seconds": 0.1203,
+   "valid": true,
+   "load": 60.4,
+   "top1": [
+    "HUE",
+    1096.0
+   ]
+  },
+  {
+   "variant": "gold_api",
+   "run_id": 3,
+   "year": 2017,
+   "month": 11,
+   "seconds": 0.0115,
+   "valid": true,
+   "load": 60.4,
+   "top1": [
+    "HUE",
+    1096.0
+   ]
+  },
+  {
+   "variant": "silver_spark",
+   "run_id": 4,
+   "year": 2022,
+   "month": 10,
+   "seconds": 0.6824,
+   "valid": true,
+   "load": 60.4,
+   "top1": [
+    "QTI",
+    717.3
+   ]
+  },
+  {
+   "variant": "gold_spark",
+   "run_id": 4,
+   "year": 2022,
+   "month": 10,
+   "seconds": 0.1093,
+   "valid": true,
+   "load": 60.4,
+   "top1": [
+    "QTI",
+    717.3
+   ]
+  },
+  {
+   "variant": "gold_api",
+   "run_id": 4,
+   "year": 2022,
+   "month": 10,
+   "seconds": 0.0128,
+   "valid": true,
+   "load": 60.4,
+   "top1": [
+    "QTI",
+    717.3
+   ]
+  },
+  {
+   "variant": "silver_spark",
+   "run_id": 5,
+   "year": 2016,
+   "month": 12,
+   "seconds": 0.5695,
+   "valid": true,
+   "load": 60.4,
+   "top1": [
+    "QNG",
+    891.9
+   ]
+  },
+  {
+   "variant": "gold_spark",
+   "run_id": 5,
+   "year": 2016,
+   "month": 12,
+   "seconds": 0.135,
+   "valid": true,
+   "load": 60.4,
+   "top1": [
+    "QNG",
+    891.9
+   ]
+  },
+  {
+   "variant": "gold_api",
+   "run_id": 5,
+   "year": 2016,
+   "month": 12,
+   "seconds": 0.0114,
+   "valid": true,
+   "load": 60.4,
+   "top1": [
+    "QNG",
+    891.9
+   ]
+  }
+ ]
+}

@@ -53,6 +53,7 @@
     "passed": true
   },
   "SV1_serving_equals_silver": {
+    "rows": 5,
     "passed": true
   },
   "R1_gold_rerun_same": {
@@ -60,5 +61,6 @@
     "rows_run2": 4080,
     "passed": true
   },
-  "all_passed": true
+  "all_passed": true,
+  "snapshot_id": "3d01598cff1f"
 }

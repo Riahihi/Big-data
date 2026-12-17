@@ -2,10 +2,12 @@
 
 Chạy local mode, mặc định 8 luồng vì server dùng chung (đổi bằng biến SPARK_THREADS).
 """
+import io
 import os
 import hashlib
 import sys
 import tempfile
+from contextlib import redirect_stdout
 from urllib.request import urlopen
 from pathlib import Path
 
@@ -53,6 +55,21 @@ def _windows_local_fs_jar() -> Path:
         if temporary.exists():
             temporary.unlink()
     return jar
+
+
+def hide_paths(text):
+    """Thay đường dẫn trên máy bằng <data>, <repo>, ~ để file plan/log không lộ thư mục home"""
+    for real, alias in ((C.DATA, "<data>"), (C.ROOT, "<repo>"), (Path.home(), "~")):
+        text = text.replace(str(real), alias).replace(Path(real).as_posix(), alias)
+    return text
+
+
+def save_plan(df, path):
+    """Ghi df.explain("formatted") ra file"""
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        df.explain("formatted")
+    Path(path).write_text(hide_paths(buf.getvalue()), encoding="utf-8")
 
 
 def local_work_dir(name):

@@ -239,8 +239,8 @@ AdaptiveSparkPlan (202)
 
 
 (1) InMemoryTableScan
-Output [28]: [location_id#8, location_name#2173, site_name#2174, region#2177, is_core#2178, latitude#2175, longitude#2176, grid_latitude#1100, grid_longitude#1101, elevation_m#1102, ts#1576, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, temp_imputed#2165]
-Arguments: [location_id#8, location_name#2173, site_name#2174, region#2177, is_core#2178, latitude#2175, longitude#2176, grid_latitude#1100, grid_longitude#1101, elevation_m#1102, ts#1576, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, ... 3 more fields]
+Output [28]: [location_id#8, location_name#2173, site_name#2174, region#2177, is_core#2178, latitude#2179, longitude#2180, grid_latitude#1100, grid_longitude#1101, elevation_m#1102, ts#1576, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, temp_imputed#2165]
+Arguments: [location_id#8, location_name#2173, site_name#2174, region#2177, is_core#2178, latitude#2179, longitude#2180, grid_latitude#1100, grid_longitude#1101, elevation_m#1102, ts#1576, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, ... 3 more fields]
 
 (2) InMemoryRelation
 Arguments: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, ... 19 more fields], StorageLevel(disk, memory, 1 replicas)
@@ -255,7 +255,7 @@ Arguments: [location_id#8, file_year#9, source_file#7, grid_latitude#10, grid_lo
 (5) Scan json 
 Output [5]: [latitude#0, longitude#1, elevation#2, utc_offset_seconds#3, hourly#5]
 Batched: false
-Location: InMemoryFileIndex [file:/home/havan/omniVoice/Data_1/Big-data-cp5/data/raw/AGG/AGG_2016.json.gz, ... 339 entries]
+Location: InMemoryFileIndex [file:<data>/raw/AGG/AGG_2016.json.gz, ... 339 entries]
 ReadSchema: struct<latitude:double,longitude:double,elevation:double,utc_offset_seconds:int,hourly:struct<time:array<string>,temperature_2m:array<double>,relative_humidity_2m:array<double>,dew_point_2m:array<double>,apparent_temperature:array<double>,precipitation:array<double>,rain:array<double>,weather_code:array<double>,cloud_cover:array<double>,wind_speed_10m:array<double>,wind_gusts_10m:array<double>>>
 
 (6) Project [codegen id : 1]
@@ -298,7 +298,7 @@ Arguments: 4
 Input [4]: [location_id#8, file_year#9, source_file#7, ts#47]
 Arguments: coalesced
 
-(16) Sort [codegen id : 4]
+(16) Sort [codegen id : 6]
 Input [4]: [location_id#8, file_year#9, source_file#7, ts#47]
 Arguments: [location_id#8 ASC NULLS FIRST, ts#47 ASC NULLS FIRST, source_file#7 DESC NULLS LAST], false, 0
 
@@ -310,15 +310,15 @@ Arguments: [location_id#8, ts#47], [source_file#7 DESC NULLS LAST], row_number()
 Input [4]: [location_id#8, file_year#9, source_file#7, ts#47]
 Arguments: [row_number() windowspecdefinition(location_id#8, ts#47, source_file#7 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _rn#625], [location_id#8, ts#47], [source_file#7 DESC NULLS LAST]
 
-(19) Filter [codegen id : 5]
+(19) Filter [codegen id : 7]
 Input [5]: [location_id#8, file_year#9, source_file#7, ts#47, _rn#625]
 Condition : (_rn#625 = 1)
 
-(20) Project [codegen id : 5]
+(20) Project [codegen id : 7]
 Output [2]: [location_id#8, file_year#9 AS year#1124]
 Input [5]: [location_id#8, file_year#9, source_file#7, ts#47, _rn#625]
 
-(21) HashAggregate [codegen id : 5]
+(21) HashAggregate [codegen id : 7]
 Input [2]: [location_id#8, year#1124]
 Keys [2]: [location_id#8, year#1124]
 Functions: []
@@ -327,34 +327,34 @@ Results [2]: [location_id#8, year#1124]
 
 (22) Exchange
 Input [2]: [location_id#8, year#1124]
-Arguments: hashpartitioning(location_id#8, year#1124, 32), ENSURE_REQUIREMENTS, [plan_id=2555]
+Arguments: hashpartitioning(location_id#8, year#1124, 32), ENSURE_REQUIREMENTS, [plan_id=2797]
 
 (23) ShuffleQueryStage
 Output [2]: [location_id#8, year#1124]
-Arguments: 7
+Arguments: 8
 
 (24) AQEShuffleRead
 Input [2]: [location_id#8, year#1124]
 Arguments: coalesced
 
-(25) HashAggregate [codegen id : 8]
+(25) HashAggregate [codegen id : 9]
 Input [2]: [location_id#8, year#1124]
 Keys [2]: [location_id#8, year#1124]
 Functions: []
 Aggregate Attributes: []
 Results [2]: [location_id#8, year#1124]
 
-(26) Generate [codegen id : 8]
+(26) Generate [codegen id : 9]
 Input [2]: [location_id#8, year#1124]
 Arguments: explode(sequence(gettimestamp(format_string(%d-01-01 00:00, year#1124), yyyy-MM-dd HH:mm, TimestampType, try_to_timestamp, Some(Asia/Ho_Chi_Minh), true), gettimestamp(format_string(%d-12-31 23:00, year#1124), yyyy-MM-dd HH:mm, TimestampType, try_to_timestamp, Some(Asia/Ho_Chi_Minh), true), Some(INTERVAL '01' HOUR), Some(Asia/Ho_Chi_Minh))), [location_id#8], false, [ts#1576]
 
 (27) Exchange
 Input [2]: [location_id#8, ts#1576]
-Arguments: hashpartitioning(location_id#8, ts#1576, 32), ENSURE_REQUIREMENTS, [plan_id=3303]
+Arguments: hashpartitioning(location_id#8, ts#1576, 32), ENSURE_REQUIREMENTS, [plan_id=3695]
 
 (28) ShuffleQueryStage
 Output [2]: [location_id#8, ts#1576]
-Arguments: 9
+Arguments: 10
 
 (29) AQEShuffleRead
 Input [2]: [location_id#8, ts#1576]
@@ -375,11 +375,11 @@ Arguments: [location_id#1584, file_year#1585, source_file#1583, grid_latitude#15
 Output [14]: [location_id#1584, source_file#1583, utc_offset_seconds#1580, temperature_2m#1612, relative_humidity_2m#1613, dew_point_2m#1614, apparent_temperature#1615, precipitation#1616, rain#1617, weather_code#1618, cloud_cover#1619, wind_speed_10m#1620, wind_gusts_10m#1621, ts#1611]
 Arguments: 1
 
-(34) Filter [codegen id : 2]
+(34) Filter [codegen id : 3]
 Input [14]: [location_id#1584, source_file#1583, utc_offset_seconds#1580, temperature_2m#1612, relative_humidity_2m#1613, dew_point_2m#1614, apparent_temperature#1615, precipitation#1616, rain#1617, weather_code#1618, cloud_cover#1619, wind_speed_10m#1620, wind_gusts_10m#1621, ts#1611]
 Condition : isnotnull(ts#1611)
 
-(35) Sort [codegen id : 2]
+(35) Sort [codegen id : 3]
 Input [14]: [location_id#1584, source_file#1583, utc_offset_seconds#1580, temperature_2m#1612, relative_humidity_2m#1613, dew_point_2m#1614, apparent_temperature#1615, precipitation#1616, rain#1617, weather_code#1618, cloud_cover#1619, wind_speed_10m#1620, wind_gusts_10m#1621, ts#1611]
 Arguments: [location_id#1584 ASC NULLS FIRST, ts#1611 ASC NULLS FIRST, source_file#1583 DESC NULLS LAST], false, 0
 
@@ -389,11 +389,11 @@ Arguments: [location_id#1584, ts#1611], [source_file#1583 DESC NULLS LAST], row_
 
 (37) Exchange
 Input [14]: [location_id#1584, source_file#1583, utc_offset_seconds#1580, temperature_2m#1612, relative_humidity_2m#1613, dew_point_2m#1614, apparent_temperature#1615, precipitation#1616, rain#1617, weather_code#1618, cloud_cover#1619, wind_speed_10m#1620, wind_gusts_10m#1621, ts#1611]
-Arguments: hashpartitioning(location_id#1584, ts#1611, 32), ENSURE_REQUIREMENTS, [plan_id=1956]
+Arguments: hashpartitioning(location_id#1584, ts#1611, 32), ENSURE_REQUIREMENTS, [plan_id=1962]
 
 (38) ShuffleQueryStage
 Output [14]: [location_id#1584, source_file#1583, utc_offset_seconds#1580, temperature_2m#1612, relative_humidity_2m#1613, dew_point_2m#1614, apparent_temperature#1615, precipitation#1616, rain#1617, weather_code#1618, cloud_cover#1619, wind_speed_10m#1620, wind_gusts_10m#1621, ts#1611]
-Arguments: 5
+Arguments: 6
 
 (39) AQEShuffleRead
 Input [14]: [location_id#1584, source_file#1583, utc_offset_seconds#1580, temperature_2m#1612, relative_humidity_2m#1613, dew_point_2m#1614, apparent_temperature#1615, precipitation#1616, rain#1617, weather_code#1618, cloud_cover#1619, wind_speed_10m#1620, wind_gusts_10m#1621, ts#1611]
@@ -431,7 +431,7 @@ Input [16]: [location_id#8, ts#1576, location_id#1584, source_file#1583, utc_off
 
 (47) Exchange
 Input [25]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2098, relative_humidity_2m#2104, dew_point_2m#2100, apparent_temperature#2102, precipitation#2106, rain#2108, weather_code#2116, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115]
-Arguments: hashpartitioning(location_id#8, 32), ENSURE_REQUIREMENTS, [plan_id=3990]
+Arguments: hashpartitioning(location_id#8, 32), ENSURE_REQUIREMENTS, [plan_id=3982]
 
 (48) ShuffleQueryStage
 Output [25]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2098, relative_humidity_2m#2104, dew_point_2m#2100, apparent_temperature#2102, precipitation#2106, rain#2108, weather_code#2116, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115]
@@ -602,15 +602,15 @@ Output [35]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580,
 Input [29]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2116, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163]
 
 (90) LocalTableScan
-Output [7]: [location_id#2172, location_name#2173, site_name#2174, latitude#2175, longitude#2176, region#2177, is_core#2178]
-Arguments: [location_id#2172, location_name#2173, site_name#2174, latitude#2175, longitude#2176, region#2177, is_core#2178]
+Output [7]: [location_id#2172, location_name#2173, site_name#2174, latitude#2179, longitude#2180, region#2177, is_core#2178]
+Arguments: [location_id#2172, location_name#2173, site_name#2174, latitude#2179, longitude#2180, region#2177, is_core#2178]
 
 (91) BroadcastExchange
-Input [7]: [location_id#2172, location_name#2173, site_name#2174, latitude#2175, longitude#2176, region#2177, is_core#2178]
+Input [7]: [location_id#2172, location_name#2173, site_name#2174, latitude#2179, longitude#2180, region#2177, is_core#2178]
 Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=1015]
 
 (92) BroadcastQueryStage
-Output [7]: [location_id#2172, location_name#2173, site_name#2174, latitude#2175, longitude#2176, region#2177, is_core#2178]
+Output [7]: [location_id#2172, location_name#2173, site_name#2174, latitude#2179, longitude#2180, region#2177, is_core#2178]
 Arguments: 2
 
 (93) BroadcastHashJoin [codegen id : 30]
@@ -620,106 +620,106 @@ Join type: Inner
 Join condition: None
 
 (94) Project [codegen id : 30]
-Output [41]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163, temp_imputed#2165, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, location_name#2173, site_name#2174, latitude#2175, longitude#2176, region#2177, is_core#2178]
-Input [42]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163, temp_imputed#2165, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, location_id#2172, location_name#2173, site_name#2174, latitude#2175, longitude#2176, region#2177, is_core#2178]
+Output [41]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163, temp_imputed#2165, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, location_name#2173, site_name#2174, latitude#2179, longitude#2180, region#2177, is_core#2178]
+Input [42]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163, temp_imputed#2165, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, location_id#2172, location_name#2173, site_name#2174, latitude#2179, longitude#2180, region#2177, is_core#2178]
 
 (95) InMemoryTableScan
-Output [6]: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213]
-Arguments: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213]
+Output [6]: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215]
+Arguments: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215]
 
 (96) InMemoryRelation
-Arguments: [location_id#2186, file_year#2187, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, utc_offset_seconds#2182, temperature_2m#2214, relative_humidity_2m#2215, dew_point_2m#2216, apparent_temperature#2217, precipitation#2218, rain#2219, weather_code#2220, cloud_cover#2221, wind_speed_10m#2222, wind_gusts_10m#2223, ts#2213], StorageLevel(disk, memory, deserialized, 1 replicas)
+Arguments: [location_id#2188, file_year#2189, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, utc_offset_seconds#2184, temperature_2m#2216, relative_humidity_2m#2217, dew_point_2m#2218, apparent_temperature#2219, precipitation#2220, rain#2221, weather_code#2222, cloud_cover#2223, wind_speed_10m#2224, wind_gusts_10m#2225, ts#2215], StorageLevel(disk, memory, deserialized, 1 replicas)
 
 (97) TableCacheQueryStage
-Output [6]: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213]
+Output [6]: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215]
 Arguments: 3
 
-(98) Sort [codegen id : 3]
-Input [6]: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213]
-Arguments: [location_id#2186 ASC NULLS FIRST, ts#2213 ASC NULLS FIRST, source_file#2185 DESC NULLS LAST], false, 0
+(98) Sort [codegen id : 2]
+Input [6]: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215]
+Arguments: [location_id#2188 ASC NULLS FIRST, ts#2215 ASC NULLS FIRST, source_file#2187 DESC NULLS LAST], false, 0
 
 (99) WindowGroupLimit
-Input [6]: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213]
-Arguments: [location_id#2186, ts#2213], [source_file#2185 DESC NULLS LAST], row_number(), 1, Partial
+Input [6]: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215]
+Arguments: [location_id#2188, ts#2215], [source_file#2187 DESC NULLS LAST], row_number(), 1, Partial
 
 (100) Exchange
-Input [6]: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213]
-Arguments: hashpartitioning(location_id#2186, ts#2213, 32), ENSURE_REQUIREMENTS, [plan_id=2022]
+Input [6]: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215]
+Arguments: hashpartitioning(location_id#2188, ts#2215, 32), ENSURE_REQUIREMENTS, [plan_id=1664]
 
 (101) ShuffleQueryStage
-Output [6]: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213]
-Arguments: 6
+Output [6]: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215]
+Arguments: 5
 
 (102) AQEShuffleRead
-Input [6]: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213]
+Input [6]: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215]
 Arguments: coalesced
 
-(103) Sort [codegen id : 6]
-Input [6]: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213]
-Arguments: [location_id#2186 ASC NULLS FIRST, ts#2213 ASC NULLS FIRST, source_file#2185 DESC NULLS LAST], false, 0
+(103) Sort [codegen id : 4]
+Input [6]: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215]
+Arguments: [location_id#2188 ASC NULLS FIRST, ts#2215 ASC NULLS FIRST, source_file#2187 DESC NULLS LAST], false, 0
 
 (104) WindowGroupLimit
-Input [6]: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213]
-Arguments: [location_id#2186, ts#2213], [source_file#2185 DESC NULLS LAST], row_number(), 1, Final
+Input [6]: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215]
+Arguments: [location_id#2188, ts#2215], [source_file#2187 DESC NULLS LAST], row_number(), 1, Final
 
 (105) Window
-Input [6]: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213]
-Arguments: [row_number() windowspecdefinition(location_id#2186, ts#2213, source_file#2185 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _rn#2224], [location_id#2186, ts#2213], [source_file#2185 DESC NULLS LAST]
+Input [6]: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215]
+Arguments: [row_number() windowspecdefinition(location_id#2188, ts#2215, source_file#2187 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _rn#2226], [location_id#2188, ts#2215], [source_file#2187 DESC NULLS LAST]
 
-(106) Filter [codegen id : 7]
-Input [7]: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213, _rn#2224]
-Condition : (_rn#2224 = 1)
+(106) Filter [codegen id : 5]
+Input [7]: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215, _rn#2226]
+Condition : (_rn#2226 = 1)
 
-(107) Project [codegen id : 7]
-Output [4]: [location_id#2186, grid_latitude#2188, grid_longitude#2189, elevation#2181]
-Input [7]: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213, _rn#2224]
+(107) Project [codegen id : 5]
+Output [4]: [location_id#2188, grid_latitude#2190, grid_longitude#2191, elevation#2183]
+Input [7]: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215, _rn#2226]
 
-(108) HashAggregate [codegen id : 7]
-Input [4]: [location_id#2186, grid_latitude#2188, grid_longitude#2189, elevation#2181]
-Keys [1]: [location_id#2186]
-Functions [3]: [partial_first(grid_latitude#2188, false), partial_first(grid_longitude#2189, false), partial_first(elevation#2181, false)]
-Aggregate Attributes [6]: [first#3126, valueSet#3127, first#3128, valueSet#3129, first#3130, valueSet#3131]
-Results [7]: [location_id#2186, first#3132, valueSet#3133, first#3134, valueSet#3135, first#3136, valueSet#3137]
+(108) HashAggregate [codegen id : 5]
+Input [4]: [location_id#2188, grid_latitude#2190, grid_longitude#2191, elevation#2183]
+Keys [1]: [location_id#2188]
+Functions [3]: [partial_first(grid_latitude#2190, false), partial_first(grid_longitude#2191, false), partial_first(elevation#2183, false)]
+Aggregate Attributes [6]: [first#3128, valueSet#3129, first#3130, valueSet#3131, first#3132, valueSet#3133]
+Results [7]: [location_id#2188, first#3134, valueSet#3135, first#3136, valueSet#3137, first#3138, valueSet#3139]
 
 (109) Exchange
-Input [7]: [location_id#2186, first#3132, valueSet#3133, first#3134, valueSet#3135, first#3136, valueSet#3137]
-Arguments: hashpartitioning(location_id#2186, 32), ENSURE_REQUIREMENTS, [plan_id=2873]
+Input [7]: [location_id#2188, first#3134, valueSet#3135, first#3136, valueSet#3137, first#3138, valueSet#3139]
+Arguments: hashpartitioning(location_id#2188, 32), ENSURE_REQUIREMENTS, [plan_id=2539]
 
 (110) ShuffleQueryStage
-Output [7]: [location_id#2186, first#3132, valueSet#3133, first#3134, valueSet#3135, first#3136, valueSet#3137]
-Arguments: 8
+Output [7]: [location_id#2188, first#3134, valueSet#3135, first#3136, valueSet#3137, first#3138, valueSet#3139]
+Arguments: 7
 
 (111) AQEShuffleRead
-Input [7]: [location_id#2186, first#3132, valueSet#3133, first#3134, valueSet#3135, first#3136, valueSet#3137]
+Input [7]: [location_id#2188, first#3134, valueSet#3135, first#3136, valueSet#3137, first#3138, valueSet#3139]
 Arguments: coalesced
 
-(112) HashAggregate [codegen id : 9]
-Input [7]: [location_id#2186, first#3132, valueSet#3133, first#3134, valueSet#3135, first#3136, valueSet#3137]
-Keys [1]: [location_id#2186]
-Functions [3]: [first(grid_latitude#2188, false), first(grid_longitude#2189, false), first(elevation#2181, false)]
-Aggregate Attributes [3]: [first(grid_latitude#2188)()#1121, first(grid_longitude#2189)()#1122, first(elevation#2181)()#1123]
-Results [4]: [location_id#2186, first(grid_latitude#2188)()#1121 AS grid_latitude#1100, first(grid_longitude#2189)()#1122 AS grid_longitude#1101, first(elevation#2181)()#1123 AS elevation_m#1102]
+(112) HashAggregate [codegen id : 8]
+Input [7]: [location_id#2188, first#3134, valueSet#3135, first#3136, valueSet#3137, first#3138, valueSet#3139]
+Keys [1]: [location_id#2188]
+Functions [3]: [first(grid_latitude#2190, false), first(grid_longitude#2191, false), first(elevation#2183, false)]
+Aggregate Attributes [3]: [first(grid_latitude#2190)()#1121, first(grid_longitude#2191)()#1122, first(elevation#2183)()#1123]
+Results [4]: [location_id#2188, first(grid_latitude#2190)()#1121 AS grid_latitude#1100, first(grid_longitude#2191)()#1122 AS grid_longitude#1101, first(elevation#2183)()#1123 AS elevation_m#1102]
 
 (113) BroadcastExchange
-Input [4]: [location_id#2186, grid_latitude#1100, grid_longitude#1101, elevation_m#1102]
-Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=3570]
+Input [4]: [location_id#2188, grid_latitude#1100, grid_longitude#1101, elevation_m#1102]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=3287]
 
 (114) BroadcastQueryStage
-Output [4]: [location_id#2186, grid_latitude#1100, grid_longitude#1101, elevation_m#1102]
-Arguments: 10
+Output [4]: [location_id#2188, grid_latitude#1100, grid_longitude#1101, elevation_m#1102]
+Arguments: 9
 
 (115) BroadcastHashJoin [codegen id : 30]
 Left keys [1]: [location_id#8]
-Right keys [1]: [location_id#2186]
+Right keys [1]: [location_id#2188]
 Join type: LeftOuter
 Join condition: None
 
 (116) Project [codegen id : 30]
-Output [44]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163, temp_imputed#2165, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, location_name#2173, site_name#2174, latitude#2175, longitude#2176, region#2177, is_core#2178, grid_latitude#1100, grid_longitude#1101, elevation_m#1102]
-Input [45]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163, temp_imputed#2165, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, location_name#2173, site_name#2174, latitude#2175, longitude#2176, region#2177, is_core#2178, location_id#2186, grid_latitude#1100, grid_longitude#1101, elevation_m#1102]
+Output [44]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163, temp_imputed#2165, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, location_name#2173, site_name#2174, latitude#2179, longitude#2180, region#2177, is_core#2178, grid_latitude#1100, grid_longitude#1101, elevation_m#1102]
+Input [45]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163, temp_imputed#2165, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, location_name#2173, site_name#2174, latitude#2179, longitude#2180, region#2177, is_core#2178, location_id#2188, grid_latitude#1100, grid_longitude#1101, elevation_m#1102]
 
 (117) ResultQueryStage
-Output [44]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163, temp_imputed#2165, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, location_name#2173, site_name#2174, latitude#2175, longitude#2176, region#2177, is_core#2178, grid_latitude#1100, grid_longitude#1101, elevation_m#1102]
+Output [44]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163, temp_imputed#2165, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, location_name#2173, site_name#2174, latitude#2179, longitude#2180, region#2177, is_core#2178, grid_latitude#1100, grid_longitude#1101, elevation_m#1102]
 Arguments: 12
 
 (118) Sort
@@ -1005,79 +1005,79 @@ Join type: Inner
 Join condition: None
 
 (186) Project
-Output [41]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163, temp_imputed#2165, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, location_name#2173, site_name#2174, latitude#2175, longitude#2176, region#2177, is_core#2178]
-Input [42]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163, temp_imputed#2165, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, location_id#2172, location_name#2173, site_name#2174, latitude#2175, longitude#2176, region#2177, is_core#2178]
+Output [41]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163, temp_imputed#2165, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, location_name#2173, site_name#2174, latitude#2179, longitude#2180, region#2177, is_core#2178]
+Input [42]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163, temp_imputed#2165, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, location_id#2172, location_name#2173, site_name#2174, latitude#2179, longitude#2180, region#2177, is_core#2178]
 
 (187) Sort
-Input [6]: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213]
-Arguments: [location_id#2186 ASC NULLS FIRST, ts#2213 ASC NULLS FIRST, source_file#2185 DESC NULLS LAST], false, 0
+Input [6]: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215]
+Arguments: [location_id#2188 ASC NULLS FIRST, ts#2215 ASC NULLS FIRST, source_file#2187 DESC NULLS LAST], false, 0
 
 (188) WindowGroupLimit
-Input [6]: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213]
-Arguments: [location_id#2186, ts#2213], [source_file#2185 DESC NULLS LAST], row_number(), 1, Partial
+Input [6]: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215]
+Arguments: [location_id#2188, ts#2215], [source_file#2187 DESC NULLS LAST], row_number(), 1, Partial
 
 (189) Exchange
-Input [6]: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213]
-Arguments: hashpartitioning(location_id#2186, ts#2213, 32), ENSURE_REQUIREMENTS, [plan_id=1021]
+Input [6]: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215]
+Arguments: hashpartitioning(location_id#2188, ts#2215, 32), ENSURE_REQUIREMENTS, [plan_id=1021]
 
 (190) Sort
-Input [6]: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213]
-Arguments: [location_id#2186 ASC NULLS FIRST, ts#2213 ASC NULLS FIRST, source_file#2185 DESC NULLS LAST], false, 0
+Input [6]: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215]
+Arguments: [location_id#2188 ASC NULLS FIRST, ts#2215 ASC NULLS FIRST, source_file#2187 DESC NULLS LAST], false, 0
 
 (191) WindowGroupLimit
-Input [6]: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213]
-Arguments: [location_id#2186, ts#2213], [source_file#2185 DESC NULLS LAST], row_number(), 1, Final
+Input [6]: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215]
+Arguments: [location_id#2188, ts#2215], [source_file#2187 DESC NULLS LAST], row_number(), 1, Final
 
 (192) Window
-Input [6]: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213]
-Arguments: [row_number() windowspecdefinition(location_id#2186, ts#2213, source_file#2185 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _rn#2224], [location_id#2186, ts#2213], [source_file#2185 DESC NULLS LAST]
+Input [6]: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215]
+Arguments: [row_number() windowspecdefinition(location_id#2188, ts#2215, source_file#2187 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _rn#2226], [location_id#2188, ts#2215], [source_file#2187 DESC NULLS LAST]
 
 (193) Filter
-Input [7]: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213, _rn#2224]
-Condition : (_rn#2224 = 1)
+Input [7]: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215, _rn#2226]
+Condition : (_rn#2226 = 1)
 
 (194) Project
-Output [4]: [location_id#2186, grid_latitude#2188, grid_longitude#2189, elevation#2181]
-Input [7]: [location_id#2186, source_file#2185, grid_latitude#2188, grid_longitude#2189, elevation#2181, ts#2213, _rn#2224]
+Output [4]: [location_id#2188, grid_latitude#2190, grid_longitude#2191, elevation#2183]
+Input [7]: [location_id#2188, source_file#2187, grid_latitude#2190, grid_longitude#2191, elevation#2183, ts#2215, _rn#2226]
 
 (195) HashAggregate
-Input [4]: [location_id#2186, grid_latitude#2188, grid_longitude#2189, elevation#2181]
-Keys [1]: [location_id#2186]
-Functions [3]: [partial_first(grid_latitude#2188, false), partial_first(grid_longitude#2189, false), partial_first(elevation#2181, false)]
-Aggregate Attributes [6]: [first#3126, valueSet#3127, first#3128, valueSet#3129, first#3130, valueSet#3131]
-Results [7]: [location_id#2186, first#3132, valueSet#3133, first#3134, valueSet#3135, first#3136, valueSet#3137]
+Input [4]: [location_id#2188, grid_latitude#2190, grid_longitude#2191, elevation#2183]
+Keys [1]: [location_id#2188]
+Functions [3]: [partial_first(grid_latitude#2190, false), partial_first(grid_longitude#2191, false), partial_first(elevation#2183, false)]
+Aggregate Attributes [6]: [first#3128, valueSet#3129, first#3130, valueSet#3131, first#3132, valueSet#3133]
+Results [7]: [location_id#2188, first#3134, valueSet#3135, first#3136, valueSet#3137, first#3138, valueSet#3139]
 
 (196) Exchange
-Input [7]: [location_id#2186, first#3132, valueSet#3133, first#3134, valueSet#3135, first#3136, valueSet#3137]
-Arguments: hashpartitioning(location_id#2186, 32), ENSURE_REQUIREMENTS, [plan_id=1029]
+Input [7]: [location_id#2188, first#3134, valueSet#3135, first#3136, valueSet#3137, first#3138, valueSet#3139]
+Arguments: hashpartitioning(location_id#2188, 32), ENSURE_REQUIREMENTS, [plan_id=1029]
 
 (197) HashAggregate
-Input [7]: [location_id#2186, first#3132, valueSet#3133, first#3134, valueSet#3135, first#3136, valueSet#3137]
-Keys [1]: [location_id#2186]
-Functions [3]: [first(grid_latitude#2188, false), first(grid_longitude#2189, false), first(elevation#2181, false)]
-Aggregate Attributes [3]: [first(grid_latitude#2188)()#1121, first(grid_longitude#2189)()#1122, first(elevation#2181)()#1123]
-Results [4]: [location_id#2186, first(grid_latitude#2188)()#1121 AS grid_latitude#1100, first(grid_longitude#2189)()#1122 AS grid_longitude#1101, first(elevation#2181)()#1123 AS elevation_m#1102]
+Input [7]: [location_id#2188, first#3134, valueSet#3135, first#3136, valueSet#3137, first#3138, valueSet#3139]
+Keys [1]: [location_id#2188]
+Functions [3]: [first(grid_latitude#2190, false), first(grid_longitude#2191, false), first(elevation#2183, false)]
+Aggregate Attributes [3]: [first(grid_latitude#2190)()#1121, first(grid_longitude#2191)()#1122, first(elevation#2183)()#1123]
+Results [4]: [location_id#2188, first(grid_latitude#2190)()#1121 AS grid_latitude#1100, first(grid_longitude#2191)()#1122 AS grid_longitude#1101, first(elevation#2183)()#1123 AS elevation_m#1102]
 
 (198) BroadcastExchange
-Input [4]: [location_id#2186, grid_latitude#1100, grid_longitude#1101, elevation_m#1102]
+Input [4]: [location_id#2188, grid_latitude#1100, grid_longitude#1101, elevation_m#1102]
 Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=1032]
 
 (199) BroadcastHashJoin
 Left keys [1]: [location_id#8]
-Right keys [1]: [location_id#2186]
+Right keys [1]: [location_id#2188]
 Join type: LeftOuter
 Join condition: None
 
 (200) Project
-Output [44]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163, temp_imputed#2165, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, location_name#2173, site_name#2174, latitude#2175, longitude#2176, region#2177, is_core#2178, grid_latitude#1100, grid_longitude#1101, elevation_m#1102]
-Input [45]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163, temp_imputed#2165, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, location_name#2173, site_name#2174, latitude#2175, longitude#2176, region#2177, is_core#2178, location_id#2186, grid_latitude#1100, grid_longitude#1101, elevation_m#1102]
+Output [44]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163, temp_imputed#2165, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, location_name#2173, site_name#2174, latitude#2179, longitude#2180, region#2177, is_core#2178, grid_latitude#1100, grid_longitude#1101, elevation_m#1102]
+Input [45]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163, temp_imputed#2165, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, location_name#2173, site_name#2174, latitude#2179, longitude#2180, region#2177, is_core#2178, location_id#2188, grid_latitude#1100, grid_longitude#1101, elevation_m#1102]
 
 (201) AdaptiveSparkPlan
-Output [44]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163, temp_imputed#2165, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, location_name#2173, site_name#2174, latitude#2175, longitude#2176, region#2177, is_core#2178, grid_latitude#1100, grid_longitude#1101, elevation_m#1102]
+Output [44]: [location_id#8, ts#1576, source_file#1583, utc_offset_seconds#1580, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, _oor_temperature_2m#2097, _oor_dew_point_2m#2099, _oor_apparent_temperature#2101, _oor_relative_humidity_2m#2103, _oor_precipitation#2105, _oor_rain#2107, _oor_cloud_cover#2109, _oor_wind_speed_10m#2111, _oor_wind_gusts_10m#2113, _oor_weather_code#2115, _imp_temperature_2m#2127, _imp_relative_humidity_2m#2139, _imp_dew_point_2m#2151, _imp_apparent_temperature#2163, temp_imputed#2165, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, location_name#2173, site_name#2174, latitude#2179, longitude#2180, region#2177, is_core#2178, grid_latitude#1100, grid_longitude#1101, elevation_m#1102]
 Arguments: isFinalPlan=true
 
 (202) AdaptiveSparkPlan
-Output [28]: [location_id#8, location_name#2173, site_name#2174, region#2177, is_core#2178, latitude#2175, longitude#2176, grid_latitude#1100, grid_longitude#1101, elevation_m#1102, ts#1576, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, temp_imputed#2165]
+Output [28]: [location_id#8, location_name#2173, site_name#2174, region#2177, is_core#2178, latitude#2179, longitude#2180, grid_latitude#1100, grid_longitude#1101, elevation_m#1102, ts#1576, date#2167, precip_date#2168, year#2169, month#2170, hour#2171, temperature_2m#2128, relative_humidity_2m#2140, dew_point_2m#2152, apparent_temperature#2164, precipitation#2106, rain#2108, weather_code#2166, cloud_cover#2110, wind_speed_10m#2112, wind_gusts_10m#2114, is_missing_row#1624, temp_imputed#2165]
 Arguments: isFinalPlan=false
 
 

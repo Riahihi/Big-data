@@ -1,0 +1,42 @@
+{
+ "run1": {
+  "silver_rows": 2980848,
+  "silver_keys": 2980848,
+  "silver_hash": "fd354066b2c702cc",
+  "rejects_rows": 0,
+  "rejects_hash": "e3b0c44298fc1c14",
+  "gold_rows": 4080,
+  "gold_hash": "7842fac06fa8f86b",
+  "q1_monthly_temp_full_hash": "255cf6be1c9ca227",
+  "q2_monthly_precip_full_hash": "7232fb3a7e4ef0f1",
+  "q1_climatology_full_hash": "f7a347591f32a9e8",
+  "serving_json": "a180de6d3350513a",
+  "serving_rows": "1e206c5a6b273815",
+  "staging_leftovers": []
+ },
+ "run2": {
+  "silver_rows": 2980848,
+  "silver_keys": 2980848,
+  "silver_hash": "fd354066b2c702cc",
+  "rejects_rows": 0,
+  "rejects_hash": "e3b0c44298fc1c14",
+  "gold_rows": 4080,
+  "gold_hash": "7842fac06fa8f86b",
+  "q1_monthly_temp_full_hash": "255cf6be1c9ca227",
+  "q2_monthly_precip_full_hash": "7232fb3a7e4ef0f1",
+  "q1_climatology_full_hash": "f7a347591f32a9e8",
+  "serving_json": "54fab39af2cd9161",
+  "serving_rows": "1e206c5a6b273815",
+  "staging_leftovers": []
+ },
+ "same": {
+  "silver_rows": true,
+  "silver_hash": true,
+  "rejects_rows": true,
+  "gold_rows": true,
+  "gold_hash": true,
+  "q1_monthly_temp_full_hash": true,
+  "q2_monthly_precip_full_hash": true,
+  "q1_climatology_full_hash": true
+ }
+}

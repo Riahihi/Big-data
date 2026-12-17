@@ -12,7 +12,7 @@ AdaptiveSparkPlan (8)
 (1) Scan parquet 
 Output [5]: [month#418, temperature_2m#420, precipitation#424, location_id#432, year#433]
 Batched: true
-Location: InMemoryFileIndex [file:/home/havan/omniVoice/Data_1/Big-data-cp5/data/bench_cp5/parquet_ly]
+Location: InMemoryFileIndex [file:<data>/bench_cp5/parquet_ly]
 PartitionFilters: [isnotnull(location_id#432), isnotnull(year#433), (location_id#432 = HUE), (year#433 = 2020)]
 ReadSchema: struct<month:int,temperature_2m:double,precipitation:double>
 

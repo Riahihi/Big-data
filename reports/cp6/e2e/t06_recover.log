@@ -1,0 +1,196 @@
+$ python run_pipeline.py --data-dir <sandbox>/data --reports-dir <sandbox>/reports --threads 4 --skip-ingest --only clean analysis storage --year 2020 --month 10 --top 3
+exit_code=0
+elapsed_s=104.0
+run_id=20261217T070248Z-39cac2
+
+Thư mục dữ liệu: <sandbox>/data   báo cáo: <sandbox>/reports
+  OK   Python   3.12.5
+  OK   PySpark  4.0.1
+  OK   Java     openjdk version "17.0.21.1" 2026-11-17
+  OK   Bronze   manifest 3 file gốc, 26,346 dòng, snapshot 51348fca0136
+run_id = 20261217T070248Z-39cac2
+
+=== [clean] Làm sạch & ghi Silver ===
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/17 07:02:50 WARN Utils: Your hostname, ubuntu, resolves to a loopback address: 127.0.1.1; using 192.168.80.60 instead (on interface eno1)
+26/12/17 07:02:50 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/17 07:02:51 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/17 07:02:51 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/17 07:02:52 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+26/12/17 07:03:09 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+{
+  "raw_rows": 26346,
+  "duplicates_removed": 1,
+  "location_dimension_keys": 34,
+  "rows_after_deduplicate": 26345,
+  "rows_before_grid_join": 26345,
+  "expected_grid_rows": 26352,
+  "rows_unmatched_location_dimension": 0,
+  "rows_outside_grid": 0,
+  "rows_matched_to_grid": 26345,
+  "snapshot_id": "51348fca0136",
+  "rows_after_dimension_join": 26352,
+  "grid_join_row_delta": 0,
+  "input_schema": {
+    "type": "struct",
+    "fields": [
+      {
+        "name": "location_id",
+        "type": "string",
+        "nullable": false,
+        "metadata": {}
+...
+      {
+        "name": "year",
+        "type": "integer",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "month",
+        "type": "integer",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "hour",
+        "type": "integer",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "temperature_2m",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "relative_humidity_2m",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "dew_point_2m",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "apparent_temperature",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "precipitation",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "rain",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "weather_code",
+        "type": "integer",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "cloud_cover",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "wind_speed_10m",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "wind_gusts_10m",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "is_missing_row",
+        "type": "boolean",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "temp_imputed",
+        "type": "boolean",
+        "nullable": true,
+        "metadata": {}
+      }
+    ]
+  },
+  "rejected_rows": 1,
+  "accepted_rows": 26345,
+  "clean_rows": 26352,
+  "expected_rows": 26352,
+  "missing_rows": 7,
+  "rows_imputed": 5,
+  "out_of_range_total": 3,
+  "null_temperature_after_clean": 5,
+  "null_precipitation_after_clean": 9,
+  "n_locations": 3,
+  "parquet_roundtrip_ok": true,
+  "input_reconciled": true,
+  "elapsed_s": 33.1
+}
+--> clean xong sau 35.0s
+
+=== [analysis] Ba câu hỏi phân tích ===
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/17 07:03:25 WARN Utils: Your hostname, ubuntu, resolves to a loopback address: 127.0.1.1; using 192.168.80.60 instead (on interface eno1)
+26/12/17 07:03:25 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/17 07:03:27 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/17 07:03:27 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/17 07:03:28 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+analysis done in 33.3s
+--> analysis xong sau 34.9s
+
+=== [storage] Gold + serving + quality gate ===
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/17 07:04:01 WARN Utils: Your hostname, ubuntu, resolves to a loopback address: 127.0.1.1; using 192.168.80.60 instead (on interface eno1)
+26/12/17 07:04:01 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/17 07:04:03 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/17 07:04:03 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/17 07:04:05 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+26/12/17 07:04:05 WARN Utils: Service 'SparkUI' could not bind on port 4041. Attempting port 4042.
+26/12/17 07:04:29 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+B1_bronze_sha256: PASS
+S1_input_reconciliation: PASS
+S2_silver_rows: PASS
+S3_key_unique: PASS
+G1_gold_grain_unique: PASS
+G2_gold_kpi_vs_silver: PASS
+G3_gold_vs_checkpoint3_tables: PASS
+SV1_serving_equals_silver: PASS
+R1_gold_rerun_same: PASS
+[{"location_id": "HUE", "location_name": "Huế", "region": "Bắc Trung Bộ", "total_precip_mm": 1282.9, "rain_days": 27, "max_daily_precip_mm": 119.9, "is_complete_month": true}, {"location_id": "DNG", "location_name": "Đà Nẵng", "region": "Nam Trung Bộ", "total_precip_mm": 1115.3, "rain_days": 29, "max_daily_precip_mm": 166.0, "is_complete_month": true}, {"location_id": "HNI", "location_name": "Hà Nội", "region": "Đồng bằng sông Hồng", "total_precip_mm": 339.4, "rain_days": 18, "max_daily_precip_mm": 88.7, "is_complete_month": true}]
+ALL PASSED
+--> storage xong sau 32.8s
+
+run_id 20261217T070248Z-39cac2: SUCCESS sau 103.3s, log ở <sandbox>/data/logs/20261217T070248Z-39cac2
+Mở web demo:  python web/app.py  rồi vào http://127.0.0.1:7890

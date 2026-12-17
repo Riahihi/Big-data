@@ -8,6 +8,7 @@
   "rows_unmatched_location_dimension": 0,
   "rows_outside_grid": 0,
   "rows_matched_to_grid": 2980848,
+  "snapshot_id": "3d01598cff1f",
   "rows_after_dimension_join": 2980848,
   "grid_join_row_delta": 0,
   "input_schema": {
@@ -158,13 +159,13 @@
       },
       {
         "name": "latitude",
-        "type": "decimal(6,4)",
+        "type": "double",
         "nullable": false,
         "metadata": {}
       },
       {
         "name": "longitude",
-        "type": "decimal(7,4)",
+        "type": "double",
         "nullable": false,
         "metadata": {}
       },
@@ -307,5 +308,6 @@
   "null_precipitation_after_clean": 0,
   "n_locations": 34,
   "parquet_roundtrip_ok": true,
-  "elapsed_s": 92.0
+  "input_reconciled": true,
+  "elapsed_s": 104.2
 }
