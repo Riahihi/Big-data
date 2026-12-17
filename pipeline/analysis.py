@@ -25,6 +25,19 @@ from pipeline.spark_utils import get_spark
 LOC_COLS = ["location_id", "location_name", "site_name", "region", "is_core"]
 
 
+def exact_avg(col, scale):
+    """Trung bình cộng bằng decimal rồi làm tròn.
+
+    Cộng double thì kết quả phụ thuộc thứ tự cộng giữa các partition, giá trị rơi đúng ,xx5 có lần
+    làm tròn lên có lần xuống (đồ án 6 chạy lại thấy lệch 0,01). Decimal cộng chính xác nên lần nào cũng như nhau.
+    """
+    return F.round(F.avg(F.col(col).cast("decimal(12,4)")), scale).cast("double")
+
+
+def exact_sum(col, scale):
+    return F.round(F.sum(F.col(col).cast("decimal(14,4)")), scale).cast("double")
+
+
 def save(df: DataFrame, name: str, order_by=None):
     """Lưu bảng kết quả ra parquet và csv"""
     if order_by:
@@ -43,10 +56,10 @@ def core_filter(df: DataFrame) -> DataFrame:
 def build_daily(hourly: DataFrame) -> DataFrame:
     """Gộp giờ thành ngày. Nhiệt độ gộp theo date, mưa gộp theo precip_date"""
     inst = hourly.groupBy(*LOC_COLS, "date").agg(
-        F.round(F.avg("temperature_2m"), 2).alias("t_mean"),
+        exact_avg("temperature_2m", 2).alias("t_mean"),
         F.max("temperature_2m").alias("t_max"),
         F.min("temperature_2m").alias("t_min"),
-        F.round(F.avg("relative_humidity_2m"), 1).alias("rh_mean"),
+        exact_avg("relative_humidity_2m", 1).alias("rh_mean"),
         F.max("apparent_temperature").alias("at_max"),
         F.max("wind_gusts_10m").alias("gust_max"),
         F.count("temperature_2m").alias("n_temp_hours"),
@@ -71,15 +84,15 @@ def build_daily(hourly: DataFrame) -> DataFrame:
 def q1_monthly_temperature(hourly: DataFrame, daily: DataFrame) -> DataFrame:
     """Câu 1: nhiệt độ TB từng tháng của từng năm"""
     from_hourly = hourly.groupBy(*LOC_COLS, "year", "month").agg(
-        F.round(F.avg("temperature_2m"), 2).alias("avg_temp_c"),
+        exact_avg("temperature_2m", 2).alias("avg_temp_c"),
         F.min("temperature_2m").alias("min_temp_c"),
         F.max("temperature_2m").alias("max_temp_c"),
         F.count("temperature_2m").alias("n_hours"),
     )
     # thêm TB max/min ngày
     from_daily = daily.groupBy("location_id", "year", "month").agg(
-        F.round(F.avg("t_max"), 2).alias("avg_daily_max_c"),
-        F.round(F.avg("t_min"), 2).alias("avg_daily_min_c"),
+        exact_avg("t_max", 2).alias("avg_daily_max_c"),
+        exact_avg("t_min", 2).alias("avg_daily_min_c"),
         F.count("*").alias("n_days"),
     )
     return (
@@ -93,7 +106,7 @@ def q1_monthly_temperature(hourly: DataFrame, daily: DataFrame) -> DataFrame:
 def q1_climatology(q1: DataFrame) -> DataFrame:
     """TB của từng tháng qua các năm"""
     return q1.groupBy(*LOC_COLS, "month").agg(
-        F.round(F.avg("avg_temp_c"), 2).alias("clim_temp_c"),
+        exact_avg("avg_temp_c", 2).alias("clim_temp_c"),
         F.round(F.min("avg_temp_c"), 2).alias("coldest_year_temp_c"),
         F.round(F.max("avg_temp_c"), 2).alias("warmest_year_temp_c"),
         F.count("*").alias("n_years"),
@@ -105,7 +118,7 @@ def q2_monthly_precipitation(daily: DataFrame) -> DataFrame:
     return (
         daily.groupBy(*LOC_COLS, "year", "month")
         .agg(
-            F.round(F.sum("precip_mm"), 1).alias("total_precip_mm"),
+            exact_sum("precip_mm", 1).alias("total_precip_mm"),
             F.sum((F.col("precip_mm") >= 1.0).cast("int")).alias("rain_days_ge_1mm"),
             F.round(F.max("precip_mm"), 1).alias("max_daily_precip_mm"),
             F.count("*").alias("n_days"),

@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from pyspark.sql import functions as F
 
-from pipeline.clean import duplicate_rejects
+from pipeline.clean import duplicate_rejects, location_dim
 from pipeline.spark_utils import get_spark
 from pipeline.storage import build_gold, same
 
@@ -64,3 +64,18 @@ def test_same_detects_duplicated_rows(spark):
     b = a.unionByName(a.filter(F.col("k") == 1))             # nhân đôi 1 dòng
     assert same(a, a, ["k", "v"])
     assert not same(a, b, ["k", "v"])
+
+
+def test_location_dim_coordinates_are_double(spark):
+    types = dict(location_dim(spark).dtypes)
+    assert types["latitude"] == "double" and types["longitude"] == "double"   # trước đây là decimal(6,4)
+
+
+def test_exact_avg_same_result_in_any_order(spark):
+    from pipeline.analysis import exact_avg
+    vals = [17.6] * 27 + [18.3]                              # 28 ngày, TB đúng 17,625 (tháng 2 của HPG 2022)
+    got = set()
+    for seed in range(4):
+        df = spark.createDataFrame([(v,) for v in vals], "t_max double").repartition(7, F.rand(seed))
+        got.add(df.agg(exact_avg("t_max", 2).alias("a")).first()["a"])
+    assert got == {17.63}

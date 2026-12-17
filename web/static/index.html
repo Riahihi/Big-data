@@ -224,6 +224,12 @@
       <div class="card"><div class="card-head"><div><h3>Thay đổi số luồng Spark</h3><p>Gộp dữ liệu giờ thành ngày.</p></div></div><div class="chart short" id="bScale"></div></div>
     </div>
     <div class="card"><div class="card-head"><div><h3>So với pandas</h3></div></div><div id="bPandas"></div></div>
+    <h2 style="margin-top:24px">Trạng thái hệ thống</h2>
+    <p class="lead">Lần chạy pipeline gần nhất, độ mới của bảng Gold và thời gian phản hồi của các API, lấy từ <code>/api/status</code>.</p>
+    <div class="grid g2">
+      <div class="card"><div class="card-head"><div><h3>Pipeline và dữ liệu</h3></div><span id="stAll"></span></div><div class="check-list" id="stChecks"></div></div>
+      <div class="card"><div class="card-head"><div><h3>Thời gian phản hồi API</h3><p>Tính từ lúc bật server.</p></div><button class="btn ghost" type="button" id="stReload">Tải lại</button></div><div class="table-wrap" id="stApi"></div></div>
+    </div>
   </section>
 
   <!-- SQL LAB -->

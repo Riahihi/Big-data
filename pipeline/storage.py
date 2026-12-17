@@ -9,10 +9,11 @@ Serving: Spark SQL trên Gold, vd top tỉnh mưa nhiều nhất của 1 tháng
 Lượng mưa và nhiệt độ được cộng ở dạng số nguyên (đơn vị 0,1 mm / 0,1 °C) để đối soát
 Gold với Silver chính xác tuyệt đối, không lệch do làm tròn số thực.
 
-Chạy sau clean.py:  python pipeline/storage.py --year 2024 --month 9 --top 5
+Đồ án 6: Gold ghi vào thư mục tạm, 9 kiểm tra đạt hết mới thay bảng Gold cũ.
+
+Chạy sau clean.py và analysis.py:  python pipeline/storage.py --year 2024 --month 9 --top 5
 """
 import argparse
-import hashlib
 import json
 import sys
 import time
@@ -27,6 +28,8 @@ from pyspark.sql import DataFrame
 from pyspark.sql import functions as F
 
 from pipeline import config as C
+from pipeline.bronze import BronzeError, require_bronze
+from pipeline.publish import discard, publish, staging
 from pipeline.spark_utils import get_spark
 
 SILVER = C.CLEAN_DIR / "hourly"
@@ -38,31 +41,6 @@ GOLD_COLS = ["location_id", "location_name", "region", "year", "month",
              "n_hours", "temp_sum_tenths", "avg_temp_c", "min_temp_c", "max_temp_c",
              "precip_tenths", "total_precip_mm", "rain_days", "max_daily_precip_mm", "hot_days",
              "n_days", "n_complete_days", "is_complete_month", "snapshot_id"]
-
-
-# ---------- Bronze ----------
-def sha256(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def verify_bronze():
-    """Kiểm từng file gốc còn đúng sha256 trong manifest; snapshot_id = hash của danh sách sha256"""
-    records = [json.loads(line) for line in C.MANIFEST.read_text(encoding="utf-8").splitlines() if line.strip()]
-    hourly = [r for r in records if r.get("kind", "hourly") == "hourly"]
-    bad = [r["file"] for r in hourly if not (C.DATA / r["file"]).exists() or sha256(C.DATA / r["file"]) != r["sha256"]]
-    digest = hashlib.sha256("".join(sorted(r["sha256"] for r in hourly)).encode()).hexdigest()
-    return {
-        "files": len(hourly),
-        "rows_in_manifest": sum(r["n_records"] for r in hourly),
-        "bytes_gz": sum((C.DATA / r["file"]).stat().st_size for r in hourly if (C.DATA / r["file"]).exists()),
-        "sha256_mismatch": bad,
-        "snapshot_id": digest[:12],
-        "passed": not bad,
-    }
 
 
 # ---------- Gold ----------
@@ -105,9 +83,9 @@ def build_gold(silver: DataFrame, snapshot_id: str) -> DataFrame:
             .select(*GOLD_COLS))
 
 
-def write_gold(gold: DataFrame):
+def write_gold(gold: DataFrame, path=GOLD):
     # bảng nhỏ (34 tỉnh x 120 tháng) nên ghi 1 file, không partition: partition theo năm/tháng sẽ ra 120 file rất nhỏ
-    gold.coalesce(1).write.mode("overwrite").parquet(str(GOLD))
+    gold.coalesce(1).write.mode("overwrite").parquet(str(path))
 
 
 # ---------- Serving ----------
@@ -143,37 +121,67 @@ def explain_to(df: DataFrame, path: Path):
 
 
 # ---------- Báo cáo bố cục lưu trữ ----------
+def short_path(path: Path):
+    """Đường dẫn tương đối để ghi vào báo cáo (không lộ thư mục home)"""
+    for base in (C.ROOT, C.DATA.parent):
+        try:
+            return path.relative_to(base).as_posix()
+        except ValueError:
+            pass
+    return path.name
+
+
 def layout(path: Path):
     files = [p for p in path.rglob("*") if p.is_file() and not p.name.startswith(".") and p.name != "_SUCCESS"]
     size = sum(p.stat().st_size for p in files)
     dirs = {p.parent for p in files}
-    return {"path": str(path.relative_to(C.ROOT)), "files": len(files), "bytes": size,
+    return {"path": short_path(path), "files": len(files), "bytes": size,
             "avg_file_kb": round(size / len(files) / 1024, 1) if files else 0, "leaf_dirs": len(dirs)}
+
+
+def missing_inputs():
+    need = [SILVER, REJECTS, C.RESULTS_DIR / "clean_stats.json",
+            C.RESULTS_DIR / "q1_monthly_temp_full", C.RESULTS_DIR / "q2_monthly_precip_full"]
+    return [short_path(p) for p in need if not p.exists()]
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--year", type=int, default=2024)
-    ap.add_argument("--month", type=int, default=9)
+    ap.add_argument("--month", type=int, default=9, choices=range(1, 13), metavar="{1..12}")
     ap.add_argument("--top", type=int, default=5)
     a = ap.parse_args()
     t0 = time.time()
-    OUT.mkdir(parents=True, exist_ok=True)
 
-    bronze = verify_bronze()
-    if not bronze["passed"]:
-        raise SystemExit(f"Bronze bị thay đổi: {bronze['sha256_mismatch'][:5]}")
+    # kiểm đầu vào trước khi bật Spark: sai thì dừng, Gold cũ giữ nguyên
+    try:
+        bronze = require_bronze()
+    except BronzeError as e:
+        raise SystemExit(f"storage dừng, Gold cũ giữ nguyên: {e}")
+    if a.year not in bronze["years"]:
+        raise SystemExit(f"storage dừng: snapshot không có năm {a.year} "
+                         f"(chỉ có {bronze['years'][0]}-{bronze['years'][-1]})")
+    if not 1 <= a.top <= len(bronze["locations"]):
+        raise SystemExit(f"storage dừng: --top phải trong 1..{len(bronze['locations'])}")
+    lacking = missing_inputs()
+    if lacking:
+        raise SystemExit(f"storage dừng: thiếu {lacking}, hãy chạy clean.py và analysis.py trước")
+    clean_stats = json.loads((C.RESULTS_DIR / "clean_stats.json").read_text(encoding="utf-8"))
+    if clean_stats.get("snapshot_id") != bronze["snapshot_id"]:
+        raise SystemExit(f"storage dừng: Silver dựng từ snapshot {clean_stats.get('snapshot_id')}, "
+                         f"Bronze hiện tại là {bronze['snapshot_id']}, hãy chạy lại clean.py")
+    OUT.mkdir(parents=True, exist_ok=True)
 
     spark = get_spark("storage")
     silver = spark.read.parquet(str(SILVER))
     rejects = spark.read.parquet(str(REJECTS))
-    clean_stats = json.loads((C.RESULTS_DIR / "clean_stats.json").read_text(encoding="utf-8"))
 
-    # Gold: build 2 lần vào cùng đường dẫn (overwrite) để chứng minh chạy lại không nhân đôi
-    write_gold(build_gold(silver, bronze["snapshot_id"]))
-    first = gold_frame(spark.read.parquet(str(GOLD)))  # chụp lần 1 ra pandas vì lần 2 ghi đè cùng thư mục
-    write_gold(build_gold(silver, bronze["snapshot_id"]))
-    gold = spark.read.parquet(str(GOLD))
+    # Gold: build 2 lần vào cùng thư mục tạm (overwrite) để chứng minh chạy lại không nhân đôi
+    gold_tmp = staging(GOLD)
+    write_gold(build_gold(silver, bronze["snapshot_id"]), gold_tmp)
+    first = gold_frame(spark.read.parquet(str(gold_tmp)))  # chụp lần 1 ra pandas vì lần 2 ghi đè cùng thư mục
+    write_gold(build_gold(silver, bronze["snapshot_id"]), gold_tmp)
+    gold = spark.read.parquet(str(gold_tmp))
     gold.createOrReplaceTempView("gold_monthly_climate")
 
     # Serving
@@ -224,7 +232,8 @@ def main():
                           "null_keys": sil["null_keys"],
                           "passed": distinct_keys == sil["rows"] and sil["null_keys"] == 0},
         "G1_gold_grain_unique": {"key": "(location_id, year, month)", "rows": g["rows"], "distinct": gold_keys,
-                                 "expected": 34 * 120, "passed": g["rows"] == gold_keys == 34 * 120},
+                                 "expected": bronze["files"] * 12,  # 1 file gốc = 1 tỉnh x 1 năm = 12 tháng
+                                 "passed": g["rows"] == gold_keys == bronze["files"] * 12},
         "G2_gold_kpi_vs_silver": {
             "hours": [g["n_hours"], sil["temp_values"]],
             "temp_sum_tenths": [g["temp_sum"], sil["temp_sum"]],
@@ -234,17 +243,29 @@ def main():
             "keys_matched": cmp["n"], "max_abs_diff_avg_temp_c": round(cmp["max_temp_diff"], 4),
             "max_abs_diff_total_precip_mm": round(cmp["max_precip_diff"], 4),
             "passed": cmp["n"] == g["rows"] and cmp["max_temp_diff"] <= 0.0051 and cmp["max_precip_diff"] <= 0.051},
-        "SV1_serving_equals_silver": {"passed": same(served, expected, ["location_id", "total_precip_mm"])},
+        "SV1_serving_equals_silver": {"rows": len(served_rows),
+                                      "passed": len(served_rows) > 0
+                                      and same(served, expected, ["location_id", "total_precip_mm"])},
         "R1_gold_rerun_same": {"rows_run1": len(first), "rows_run2": g["rows"],
                                "passed": len(first) == g["rows"] and first.equals(gold_frame(gold))},
     }
     checks["all_passed"] = all(v["passed"] for v in checks.values() if isinstance(v, dict))
-
-    gen = datetime.now().isoformat(timespec="seconds")
+    checks["snapshot_id"] = bronze["snapshot_id"]
     (OUT / "quality.json").write_text(json.dumps(checks, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+    for k, v in checks.items():
+        if isinstance(v, dict):
+            print(f"{k}: {'PASS' if v['passed'] else 'FAIL'}")
+    if not checks["all_passed"]:
+        spark.stop()
+        discard(gold_tmp)
+        raise SystemExit(f"Quality gate FAIL, không thay Gold cũ – xem {short_path(OUT / 'quality.json')}")
+
+    publish(gold_tmp, GOLD)
+    gold = spark.read.parquet(str(GOLD))
+    gen = datetime.now().isoformat(timespec="seconds")
     (OUT / "serving.json").write_text(json.dumps({
         "question": f"Top {a.top} tỉnh/thành có tổng lượng mưa lớn nhất tháng {a.month}/{a.year}",
-        "query": sql.strip(), "unit": "mm (tổng lượng mưa tháng)", "source_table": "data/gold/monthly_climate",
+        "query": sql.strip(), "unit": "mm (tổng lượng mưa tháng)", "source_table": short_path(GOLD),
         "snapshot_id": bronze["snapshot_id"], "generated_at": gen, "rows": served_rows,
     }, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
 
@@ -253,8 +274,9 @@ def main():
           .orderBy("ts").limit(12).toPandas().to_csv(OUT / "silver_sample.csv", index=False, encoding="utf-8-sig")
     gold.filter((F.col("location_id") == "HUE") & (F.col("year") == 2020)).orderBy("month").toPandas() \
         .to_csv(OUT / "gold_sample.csv", index=False, encoding="utf-8-sig")
-    bronze_layout = {"path": "data/raw", "files": bronze["files"], "bytes": bronze["bytes_gz"],
-                     "avg_file_kb": round(bronze["bytes_gz"] / bronze["files"] / 1024, 1), "leaf_dirs": 34}
+    bronze_layout = {"path": short_path(C.RAW_DIR), "files": bronze["files"], "bytes": bronze["bytes_gz"],
+                     "avg_file_kb": round(bronze["bytes_gz"] / bronze["files"] / 1024, 1),
+                     "leaf_dirs": len(bronze["locations"])}
     summary = {
         "snapshot_id": bronze["snapshot_id"], "generated_at": gen,
         "layers": {"bronze": bronze_layout, "silver": layout(SILVER), "silver_rejects": layout(REJECTS),
@@ -265,13 +287,8 @@ def main():
     }
     (OUT / "storage_summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    for k, v in checks.items():
-        if isinstance(v, dict):
-            print(f"{k}: {'PASS' if v['passed'] else 'FAIL'}")
     print(json.dumps(served_rows, ensure_ascii=False, default=str))
     spark.stop()
-    if not checks["all_passed"]:
-        raise SystemExit("Quality gate FAIL – xem reports/cp5/quality.json")
     print("ALL PASSED")
 
 

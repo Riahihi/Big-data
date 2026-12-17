@@ -8,6 +8,9 @@ Các quy tắc nhóm thống nhất:
   R5 - thiếu <= 3 giờ thì nội suy tuyến tính (chỉ biến liên tục, không nội suy mưa)
   R6 - mưa lúc H là mưa của giờ trước đó nên ngày mưa = ngày của (ts - 1h)
 
+Trước khi chạy Spark kiểm Bronze với manifest (pipeline/bronze.py). Silver và rejects ghi vào thư mục
+tạm, đọc lại đủ dòng và đối soát input = accepted + rejected rồi mới thay bảng cũ (pipeline/publish.py).
+
 Chạy: python pipeline/clean.py
 """
 import calendar
@@ -27,6 +30,8 @@ from pyspark.sql import functions as F
 from pyspark.sql import types as T
 
 from pipeline import config as C
+from pipeline.bronze import BronzeError, require_bronze
+from pipeline.publish import publish, staging
 from pipeline.spark_utils import get_spark
 
 # ngưỡng hợp lệ, để rộng hơn kỷ lục thực tế, chỉ nhằm bắt giá trị lỗi
@@ -174,7 +179,10 @@ def location_dim(spark) -> DataFrame:
         for row in C.LOCATIONS
     )
     columns = ", ".join(C.LOCATION_FIELDS)
-    return spark.sql(f"SELECT * FROM VALUES {values} AS locations({columns})")
+    # số thập phân trong VALUES bị Spark hiểu là decimal(6,4), ép về double cho giống các cột tọa độ khác
+    return (spark.sql(f"SELECT * FROM VALUES {values} AS locations({columns})")
+            .withColumn("latitude", F.col("latitude").cast("double"))
+            .withColumn("longitude", F.col("longitude").cast("double")))
 
 
 def validate_location_keys(raw_ids, dimension_rows=None):
@@ -288,8 +296,16 @@ def build_clean(spark, raw_glob=None):
 
 def main():
     t0 = time.time()
+    try:
+        bronze = require_bronze()
+    except BronzeError as e:
+        raise SystemExit(f"clean dừng, chưa ghi gì: {e}")
     spark = get_spark("clean")
     clean, quality, keep, stats, raw = build_clean(spark)
+    stats["snapshot_id"] = bronze["snapshot_id"]
+    if stats["raw_rows"] != bronze["rows_in_manifest"]:
+        raise SystemExit(f"clean dừng, chưa ghi gì: Spark đọc {stats['raw_rows']} dòng, "
+                         f"manifest ghi {bronze['rows_in_manifest']} dòng")
     # E01 (đồ án 4): clean được dùng cho 3 action (toPandas bảng chất lượng, ghi hourly, ghi quality_report).
     # Không persist thì mỗi action Spark lại chạy lại cả chuỗi window nội suy (18-19 Window trong plan).
     clean = clean.persist(StorageLevel.MEMORY_AND_DISK)
@@ -306,22 +322,23 @@ def main():
         with redirect_stdout(plan):
             clean.select(*keep).explain("formatted")
 
-    out = C.CLEAN_DIR / "hourly"
+    out, rejects_out = C.CLEAN_DIR / "hourly", C.CLEAN_DIR / "rejects"
+    out_tmp, rejects_tmp = staging(out), staging(rejects_out)
     # ghi parquet, partition theo địa điểm (đồ án 5: 340 thư mục tỉnh/năm quá nhỏ, ~137 KB/file, nên bỏ cấp năm)
     (clean.select(*keep).repartition("location_id")
-          .write.mode("overwrite").partitionBy("location_id").parquet(str(out)))
+          .write.mode("overwrite").partitionBy("location_id").parquet(str(out_tmp)))
 
     C.RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     quality.write.mode("overwrite").parquet(str(C.RESULTS_DIR / "quality_report"))
     # đồ án 5: lưu dòng bị loại (trùng khóa) thay vì bỏ đi; dòng ngoài lưới giờ thì dừng pipeline ở trên
     rejects = duplicate_rejects(raw)
-    rejects.write.mode("overwrite").parquet(str(C.CLEAN_DIR / "rejects"))
-    stats["rejected_rows"] = spark.read.parquet(str(C.CLEAN_DIR / "rejects")).count()
+    rejects.write.mode("overwrite").parquet(str(rejects_tmp))
+    stats["rejected_rows"] = spark.read.parquet(str(rejects_tmp)).count()
     stats["accepted_rows"] = int((q["expected_hours"] - q["missing_rows"]).sum())
     q.to_csv(C.RESULTS_DIR / "quality_report.csv", index=False, encoding="utf-8-sig")
 
     # đọc lại để kiểm tra số dòng
-    back = spark.read.parquet(str(out))
+    back = spark.read.parquet(str(out_tmp))
     stats["clean_rows"] = back.count()
     stats["expected_rows"] = int(q["expected_hours"].sum())
     stats["missing_rows"] = int(q["missing_rows"].sum())
@@ -331,11 +348,15 @@ def main():
     stats["null_precipitation_after_clean"] = int(q["null_after_clean_precipitation"].sum())
     stats["n_locations"] = back.select("location_id").distinct().count()
     stats["parquet_roundtrip_ok"] = stats["clean_rows"] == stats["expected_rows"]
-    stats["elapsed_s"] = round(time.time() - t0, 1)
+    stats["input_reconciled"] = stats["raw_rows"] == stats["accepted_rows"] + stats["rejected_rows"]
     if not stats["parquet_roundtrip_ok"]:
-        raise ValueError(
-            f"Parquet row count mismatch: wrote {stats['clean_rows']}, expected {stats['expected_rows']}"
-        )
+        raise SystemExit(f"clean dừng, giữ Silver cũ: ghi {stats['clean_rows']} dòng, cần {stats['expected_rows']}")
+    if not stats["input_reconciled"]:
+        raise SystemExit(f"clean dừng, giữ Silver cũ: input {stats['raw_rows']} != accepted "
+                         f"{stats['accepted_rows']} + rejected {stats['rejected_rows']}")
+    publish(out_tmp, out)
+    publish(rejects_tmp, rejects_out)
+    stats["elapsed_s"] = round(time.time() - t0, 1)
     (C.RESULTS_DIR / "clean_stats.json").write_text(
         json.dumps(stats, indent=2, ensure_ascii=False), encoding="utf-8"
     )

@@ -18,7 +18,8 @@ import pandas as pd
 import pyarrow.parquet as pq
 
 from pipeline import config as C
-from pipeline.storage import GOLD, GOLD_KEY, REJECTS, SILVER, verify_bronze
+from pipeline.bronze import verify_bronze
+from pipeline.storage import GOLD, GOLD_KEY, REJECTS, SILVER
 
 
 def fingerprint():

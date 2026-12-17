@@ -4,6 +4,7 @@
     python web/app.py --port 8000
 
 Kết quả đọc từ các file parquet trong data/results. Phần truy vấn trực tiếp dùng 1 SparkSession chung.
+/api/status cho biết lần chạy pipeline gần nhất, độ mới của bảng Gold và thời gian phản hồi của từng API.
 """
 import argparse
 import json
@@ -11,6 +12,8 @@ import re
 import sys
 import threading
 import time
+from collections import defaultdict, deque
+from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 
@@ -19,7 +22,7 @@ sys.path.insert(0, str(ROOT))
 
 import pandas as pd
 import uvicorn
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -28,6 +31,35 @@ from pipeline import config as C
 
 STATIC = Path(__file__).resolve().parent / "static"
 app = FastAPI(title="Weather Big Data – Việt Nam")
+
+# số liệu theo dõi API, giữ trong bộ nhớ từ lúc bật server
+STARTED = time.time()
+_stats = defaultdict(lambda: {"count": 0, "errors": 0, "ms": deque(maxlen=500)})
+_stats_lock = threading.Lock()
+
+
+@app.middleware("http")
+async def timing(request: Request, call_next):
+    t0 = time.perf_counter()
+    code = 500
+    try:
+        response = await call_next(request)
+        code = response.status_code
+        return response
+    finally:
+        route = request.scope.get("route")
+        path = getattr(route, "path", None)
+        if path and path.startswith("/api/"):
+            with _stats_lock:
+                st = _stats[path]
+                st["count"] += 1
+                st["errors"] += code >= 500
+                st["ms"].append((time.perf_counter() - t0) * 1000)
+
+
+def pct(values, q):
+    v = sorted(values)
+    return round(v[min(len(v) - 1, int(q * len(v)))], 1) if v else None
 
 
 # đọc bảng kết quả
@@ -257,6 +289,50 @@ def spark_top_rain(body: TopRainIn):
                      "precip_mm", "precip_max_1h", "wet_hours", "t_mean")
              .orderBy("location_id", "rank", "date"))
         return run_df(q, 2000)
+
+
+# theo dõi hệ thống
+def last_run():
+    p = C.LOG_DIR / "runs.jsonl"
+    if not p.exists():
+        return None
+    lines = [l for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
+    if not lines:
+        return None
+    r = json.loads(lines[-1])
+    return {k: r.get(k) for k in ("run_id", "status", "started_at", "finished_at", "elapsed_s", "commit", "input")} | {
+        "steps": [{k: s.get(k) for k in ("step", "status", "elapsed_s", "metrics", "error") if k in s}
+                  for s in r.get("steps", [])]}
+
+
+@app.get("/api/health")
+def health():
+    gold = C.GOLD_DIR / "monthly_climate"
+    ok = gold.exists() and (C.CLEAN_DIR / "hourly").exists()
+    return JSONResponse({"status": "ok" if ok else "degraded", "gold": gold.exists(),
+                         "silver": (C.CLEAN_DIR / "hourly").exists()}, status_code=200 if ok else 503)
+
+
+@app.get("/api/status")
+def status():
+    gold_path = C.GOLD_DIR / "monthly_climate"
+    gold = None
+    if gold_path.exists():
+        files = [p for p in gold_path.glob("*.parquet")]
+        g = pd.read_parquet(gold_path, columns=["year", "month", "snapshot_id", "is_complete_month"])
+        updated = max(p.stat().st_mtime for p in files) if files else None
+        last = g.sort_values(["year", "month"]).iloc[-1]
+        gold = {"rows": len(g), "snapshot_id": g["snapshot_id"].iloc[0],
+                "latest_month": f"{int(last['year'])}-{int(last['month']):02d}",
+                "incomplete_months": int((~g["is_complete_month"]).sum()),
+                "updated_at": datetime.fromtimestamp(updated, timezone.utc).isoformat(timespec="seconds") if updated else None,
+                "age_hours": round((time.time() - updated) / 3600, 2) if updated else None}
+    with _stats_lock:
+        api = {path: {"count": st["count"], "errors": st["errors"], "p50_ms": pct(st["ms"], 0.5),
+                      "p95_ms": pct(st["ms"], 0.95)} for path, st in sorted(_stats.items())}
+    return {"server": {"started_at": datetime.fromtimestamp(STARTED, timezone.utc).isoformat(timespec="seconds"),
+                       "uptime_s": round(time.time() - STARTED)},
+            "last_run": last_run(), "gold": gold, "api": api}
 
 
 # trang tĩnh & file kết quả

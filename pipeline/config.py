@@ -1,17 +1,24 @@
-"""Cấu hình chung: địa điểm, thời gian, các biến cần lấy, đường dẫn thư mục"""
+"""Cấu hình chung: địa điểm, thời gian, các biến cần lấy, đường dẫn thư mục
+
+Thư mục dữ liệu và thư mục báo cáo đổi được bằng biến môi trường WEATHER_DATA_DIR,
+WEATHER_REPORTS_DIR (dùng khi test trong thư mục tạm, không ghi đè data/ thật).
+"""
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
+DATA = Path(os.environ.get("WEATHER_DATA_DIR") or ROOT / "data").resolve()
 RAW_DIR = DATA / "raw"  # JSON gốc (gzip) đúng như API trả về
 RAW_DAILY_DIR = DATA / "raw_daily"  # daily API dùng để đối chiếu độc lập
 MANIFEST = DATA / "manifest.jsonl"  # mỗi dòng = một lần tải thành công
-CLEAN_DIR = DATA / "clean"  # Parquet đã làm sạch, partition theo location_id/year
+CLEAN_DIR = DATA / "clean"  # Parquet đã làm sạch, partition theo location_id
 RESULTS_DIR = DATA / "results"  # các bảng kết quả (Parquet + CSV)
 GOLD_DIR = DATA / "gold"  # bảng Gold phục vụ truy vấn (đồ án 5)
-REPORTS = ROOT / "reports"
+REPORTS = Path(os.environ.get("WEATHER_REPORTS_DIR") or ROOT / "reports").resolve()
 FIGURES = REPORTS / "figures"
 CP5_REPORTS = REPORTS / "cp5"  # bằng chứng đồ án 5
+CP6_REPORTS = REPORTS / "cp6"  # bằng chứng đồ án 6
+LOG_DIR = DATA / "logs"  # log từng lần chạy run_pipeline.py
 WEB_DATA = ROOT / "web" / "static" / "data"
 
 API_URL = "https://archive-api.open-meteo.com/v1/archive"

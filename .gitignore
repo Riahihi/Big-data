@@ -6,3 +6,7 @@ spark-warehouse/
 data/clean/
 data/*.log
 data/bench_cp5/
+data/logs/
+data/**/*.staging/
+data/**/*.old/
+data/bench_cp6/

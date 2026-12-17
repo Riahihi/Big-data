@@ -626,7 +626,27 @@ function badge(v) {
   if (v.skipped) return '<span class="badge skip">Bỏ qua</span>';
   return v.passed ? '<span class="badge pass">✓ Đạt</span>' : '<span class="badge fail">✗ Không đạt</span>';
 }
+async function loadStatus() {
+  let s;
+  try { s = await api("/api/status"); } catch (e) { $("#stChecks").textContent = e.message; return; }
+  const r = s.last_run, g = s.gold, ok = r && r.status === "SUCCESS";
+  $("#stAll").innerHTML = !r ? '<span class="badge skip">Chưa có log</span>'
+    : ok ? '<span class="badge pass">✓ Lần chạy cuối thành công</span>' : '<span class="badge fail">✗ Lần chạy cuối bị lỗi</span>';
+  const items = [];
+  if (r) items.push([ok, `Lần chạy ${r.run_id}`, `${r.status}, ${fmt(r.elapsed_s, 0)} s, commit ${r.commit}. `
+    + r.steps.map((x) => `${x.step}: ${x.status}${x.elapsed_s != null ? ` (${fmt(x.elapsed_s, 0)} s)` : ""}`).join(" · ")
+    + (r.input ? `. Snapshot ${r.input.snapshot_id}, ${fmt(r.input.rows)} dòng gốc.` : "")]);
+  if (g) items.push([true, "Bảng Gold", `${fmt(g.rows)} dòng, snapshot ${g.snapshot_id}, tháng mới nhất ${g.latest_month}, `
+    + `${g.incomplete_months} tháng thiếu giờ. Cập nhật cách đây ${fmt(g.age_hours, 1)} giờ.`]);
+  $("#stChecks").innerHTML = items.map(([pass, t, d]) => `<div class="check">${pass ? '<span class="badge pass">✓</span>' : '<span class="badge fail">✗</span>'}<b>${t}</b><div class="desc">${d}</div></div>`).join("") || "Chưa có dữ liệu.";
+  const rows = Object.entries(s.api).map(([k, v]) => ({ k, ...v }));
+  $("#stApi").innerHTML = tableHTML(rows, [{ k: "k", label: "API" }, { k: "count", label: "Số lần gọi", num: true },
+    { k: "errors", label: "Lỗi 5xx", num: true }, { label: "p50 (ms)", num: true, f: (x) => fmt(x.p50_ms, 1) },
+    { label: "p95 (ms)", num: true, f: (x) => fmt(x.p95_ms, 1) }]);
+}
 function initVerify() {
+  loadStatus();
+  $("#stReload").addEventListener("click", loadStatus);
   const v = S.ov.verification || {}, b = S.ov.benchmark;
   $("#verifyAll").innerHTML = v.all_passed ? '<span class="badge pass">✓ Đạt hết</span>' : '<span class="badge fail">Có kiểm tra chưa đạt</span>';
   const q1 = v.V1_q1_monthly_temp, q2 = v.V1_q2_monthly_precip, q3 = v.V1_q3_top5, d = v.V2_open_meteo_daily, m = v.V3_manual_sample, p = v.V4_parquet_roundtrip;
