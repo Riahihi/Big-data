@@ -1,0 +1,84 @@
+{
+ "run_id": "20261229T065652Z-abfafc",
+ "started_at": "2026-12-29T06:56:52+00:00",
+ "commit": "ae7d609",
+ "config": {
+  "steps": [
+   "clean",
+   "analysis",
+   "storage"
+  ],
+  "data_dir": "<sandbox>/data",
+  "reports_dir": "<sandbox>/reports",
+  "spark_threads": 4,
+  "spark_driver_memory": "8g",
+  "serving_args": [
+   "--year",
+   "2020",
+   "--month",
+   "10",
+   "--top",
+   "3"
+  ]
+ },
+ "env": {
+  "python": "3.12.5",
+  "pyspark": "4.0.1",
+  "java": 17,
+  "os": "Linux 5.15.0-208-generic"
+ },
+ "input": {
+  "snapshot_id": "51348fca0136",
+  "files": 3,
+  "rows": 26346,
+  "bronze_ok": true
+ },
+ "steps": [
+  {
+   "step": "clean",
+   "status": "SUCCESS",
+   "exit_code": 0,
+   "elapsed_s": 25.8,
+   "log": "<sandbox>/data/logs/20261229T065652Z-abfafc/clean.log",
+   "metrics": {
+    "snapshot_id": "51348fca0136",
+    "raw_rows": 26346,
+    "accepted_rows": 26345,
+    "rejected_rows": 1,
+    "clean_rows": 26352,
+    "missing_rows": 7,
+    "rows_imputed": 5,
+    "out_of_range_total": 3
+   }
+  },
+  {
+   "step": "analysis",
+   "status": "SUCCESS",
+   "exit_code": 0,
+   "elapsed_s": 21.1,
+   "log": "<sandbox>/data/logs/20261229T065652Z-abfafc/analysis.log",
+   "metrics": {
+    "daily_rows": 1098,
+    "q1_rows": 36,
+    "q2_rows": 36
+   }
+  },
+  {
+   "step": "storage",
+   "status": "SUCCESS",
+   "exit_code": 0,
+   "elapsed_s": 19.6,
+   "log": "<sandbox>/data/logs/20261229T065652Z-abfafc/storage.log",
+   "metrics": {
+    "quality": "9/9 PASS",
+    "gold_rows": 36,
+    "serving_rows": 3,
+    "serving_top1": "HUE"
+   }
+  }
+ ],
+ "status": "SUCCESS",
+ "exit_code": 0,
+ "elapsed_s": 67.0,
+ "finished_at": "2026-12-29T06:57:59+00:00"
+}

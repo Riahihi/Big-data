@@ -14,7 +14,8 @@ Phạm vi theo đề là 10 địa điểm, 2019-2023. Nhóm lấy rộng hơn �
 34 tỉnh/thành (theo đơn vị hành chính mới từ 7/2025), 2016-2025, 10 biến (nhiệt độ, mưa, độ ẩm, điểm sương,
 nhiệt độ cảm nhận, mây, gió, gió giật, mã thời tiết). Tổng cộng 2.980.848 bản ghi theo giờ.
 
-Code mới nhất (đồ án 6) ở nhánh `checkpoint-6`.
+Bản nộp cuối kỳ (đồ án 7) ở nhánh `checkpoint-7`, tag `final`. Báo cáo cuối kỳ: `reports/final_report.pdf`,
+slide: `reports/final_slides.pptx`.
 
 ## Hướng dẫn chạy từ đầu
 
@@ -43,7 +44,7 @@ Kiểm tra: `java -version` phải in ra `version "17...` (hoặc 21).
 Linux / macOS:
 
 ```bash
-git clone -b checkpoint-6 https://github.com/Riahihi/Big-data.git
+git clone -b checkpoint-7 https://github.com/Riahihi/Big-data.git
 cd Big-data
 python3.12 -m venv .venv
 source .venv/bin/activate
@@ -54,7 +55,7 @@ pip install -r requirements.txt
 Windows (PowerShell):
 
 ```powershell
-git clone -b checkpoint-6 https://github.com/Riahihi/Big-data.git
+git clone -b checkpoint-7 https://github.com/Riahihi/Big-data.git
 cd Big-data
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -159,6 +160,17 @@ Mở trình duyệt vào http://127.0.0.1:7890. Một số API để thử:
 Tab "Kiểm tra kết quả" trên web có thêm phần "Trạng thái hệ thống" lấy từ `/api/status`.
 Dừng server bằng Ctrl+C.
 
+### Bước 7. Demo 3 phút (khoảng 70 giây)
+
+```bash
+python demo.py
+```
+
+Chạy cả pipeline trên bộ dữ liệu nhỏ (3 tỉnh năm 2020, có chèn lỗi) trong thư mục tạm, không đụng `data/`.
+Script in lần lượt: input và lệnh chạy, log của pipeline, bảng Gold và top mưa tháng 10/2020 so với kết quả tính tay,
+rồi kết quả kiểm thử và benchmark đã lưu. Cuối phải có `Khớp với Gold: CÓ`. Thêm `--keep` để giữ thư mục tạm,
+script in sẵn lệnh mở web trên dữ liệu đó.
+
 ## Kiến trúc
 
 ```mermaid
@@ -236,6 +248,7 @@ python run_pipeline.py --skip-ingest --only clean analysis storage --data-dir /t
 
 ```
 run_pipeline.py       chạy cả pipeline bằng 1 lệnh, kiểm tra môi trường, ghi run log
+demo.py               demo 3 phút trên bộ dữ liệu nhỏ
 pipeline/
   config.py           địa điểm, thời gian, các biến, đường dẫn
   spark_utils.py      tạo SparkSession
@@ -427,3 +440,37 @@ python bench/fill_docx_cp6.py BigData_DoAn6_Brief_Checkpoint6_Template.docx repo
 ```
 
 Lỗi đã biết và việc còn lại: xem `reports/issue-log.md`.
+
+## Đồ án 7: báo cáo và bảo vệ cuối kỳ
+
+Bản nộp là tag `final` trên nhánh `checkpoint-7`.
+
+| Sản phẩm | File |
+|---|---|
+| Báo cáo cuối kỳ | `reports/final_report.pdf`, bản Word `reports/final_report.docx`, nguồn `reports/final_report.md` |
+| Slide 10 trang theo mẫu | `reports/final_slides.pptx`, `reports/final_slides.pdf` (có ghi chú thuyết trình từng slide) |
+| Đóng góp thành viên | `reports/contribution.md` |
+| Kết quả kiểm thử ở commit cuối | `reports/final/test-results.csv` (T01-T06), `reports/final/test-results-full.csv` (F01-F04), log trong `reports/final/e2e/`, `reports/final/full/` |
+| Benchmark | trước/sau tối ưu: `reports/benchmark.csv`; lưu trữ: `reports/cp5/benchmark.csv`; serving: `reports/cp6/benchmark.csv` |
+| Việc còn mở | `reports/issue-log.md` |
+
+Demo 3 phút khi bảo vệ:
+
+1. `python run_pipeline.py --check` (môi trường, dữ liệu gốc, snapshot).
+2. `python demo.py` (input, log, Gold, so với kết quả tính tay, bằng chứng test và benchmark).
+3. `python web/app.py`, mở `/api/gold/top-rain?year=2024&month=9&n=5` và `/api/status`.
+
+Nếu máy demo không chạy được Spark thì dùng log và kết quả đã lưu trong `reports/final/` (mỗi file có run_id, commit,
+thời điểm chạy).
+
+Tạo lại bằng chứng và tài liệu:
+
+```bash
+python tests/run_t01_t06.py --out reports/final          # T01-T06
+python tests/run_t01_t06.py --full --out reports/final   # F01-F04 trên data/ thật
+pip install python-docx python-pptx
+python bench/build_final_report.py                       # reports/final_report.docx
+python bench/fill_slides_final.py BigData_DoAn7_Final_Report_Template.pptx reports/final_slides.pptx
+```
+
+Bản PDF chuyển từ file Word và PowerPoint bằng LibreOffice: `soffice --headless --convert-to pdf --outdir reports <file>`.

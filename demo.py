@@ -6,7 +6,7 @@
 1. input: 3 file gốc của fixture (Hà Nội, Huế, Đà Nẵng năm 2020, có chèn 8 lỗi) và lệnh chạy
 2. log của run_pipeline.py: kiểm Bronze, làm sạch, Gold, quality gate, run_id
 3. đọc Gold bằng pandas, truy vấn top mưa tháng 10/2020, so với kết quả tính tay trong expected.json
-4. kết quả kiểm thử và benchmark đã chạy trước trên dữ liệu thật (reports/cp6)
+4. kết quả kiểm thử (reports/final) và benchmark (reports/cp6) đã chạy trước trên dữ liệu thật
 """
 import argparse
 import csv
@@ -26,6 +26,7 @@ import pyarrow.parquet as pq
 ROOT = Path(__file__).resolve().parent
 FIXTURE = ROOT / "tests" / "fixtures" / "mini"
 CP6 = ROOT / "reports" / "cp6"
+FINAL = ROOT / "reports" / "final"
 SPARK_NOISE = re.compile(r"^\d\d/\d\d/\d\d \d\d:\d\d:\d\d (WARN|INFO)|^Setting default log level|^To adjust logging level"
                          r"|^WARNING: Using incubator|^Using Spark's default log4j|^Mở web demo")
 
@@ -92,9 +93,9 @@ def main():
         for s in rec["steps"]:
             print(f"    {s['step']:9} {s['status']:8} {s['elapsed_s']:6} s  {s.get('metrics') or ''}")
 
-    title(4, "Bằng chứng đã chạy trước trên dữ liệu thật (reports/cp6)")
+    title(4, "Bằng chứng đã chạy trước trên dữ liệu thật (reports/final, reports/cp6)")
     for name in ("test-results.csv", "test-results-full.csv"):
-        with (CP6 / name).open(encoding="utf-8-sig") as f:
+        with (FINAL / name).open(encoding="utf-8-sig") as f:
             rows = list(csv.DictReader(f))
         print(f"  {name:22} " + "  ".join(f"{r['test_id']} {r['status']}" for r in rows))
     bm = json.loads((CP6 / "benchmark_summary.json").read_text(encoding="utf-8"))
